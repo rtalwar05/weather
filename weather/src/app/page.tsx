@@ -2,7 +2,7 @@
 export default function Home() {
   return (
     <div>
-    <h1 className = "text-2xl font-semibold p-4 m-2 text-center bg-purple-300"> What's the Weather Today? </h1>
+    <h1 className = "text-2xl font-semibold p-4 m-2 text-center bg-purple-300"> What is the Weather Today? </h1>
 
     <div>
       <p className="text-center text-lg p-4 m-2">
