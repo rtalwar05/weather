@@ -1,8 +1,12 @@
 
+import Navbar from "./Navbar";
+
 export default function Home() {
   return (
-    <div className="flex flex-col min-h-screen">
-    <h1 className = "text-3xl p-8 mb-2 text-center font-semibold text-purple-600 bg-purple-300"> What is the Weather Today? </h1>
+    <div>
+    <div className="flex flex-col">
+      <Navbar/>
+    </div>
 
     <div>
       <p className="text-center text-lg p-4 m-2">
