@@ -1,5 +1,7 @@
 
 import Navbar from "./Navbar";
+import React from "react";
+import CurrentWeather from "./currWeather";
 
 export default function Home() {
   return (
@@ -21,6 +23,10 @@ export default function Home() {
         <button className="ml-2 bg-purple-500 text-white rounded p-2">Get Information</button>
       </div>
       </div>
+
+      <div className="flex flex-col items-left justify-center m-10 mr-15">
+        <CurrentWeather />
+        </div>
     </div>
 
   );
