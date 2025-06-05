@@ -37,8 +37,8 @@ export default function Forecast() {
     }
 
     return (
-        <div className="flex flex-col bg-purple-100">
-      <pre>{JSON.stringify(weatherData, null, 2)}</pre>
+        <div className="flex flex-col ">
+            <h1 className="text-xl text-purple-600"> 3-day forecast: </h1>
     </div>
     ); 
 }
