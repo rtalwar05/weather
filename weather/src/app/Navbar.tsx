@@ -2,7 +2,7 @@ import React from 'react';
 
 export default function Navbar() {
     return (
-        <nav className="bg-purple-300 p-4">
+        <nav className="bg-purple-300 p-4 shadow-md">
         <div className="container mx-auto flex justify-between items-center">
             <h1 className="text-3xl font-semibold text-purple-800">City Info</h1>
             <div className="flex space-x-4">

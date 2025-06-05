@@ -40,13 +40,13 @@ export default function CurrentWeather({city}: {city: string})
     }
 
     return (
-        <div className="container flex flex-col bg-purple-100 p-3 rounded-lg items-center w-1/2 pb-5">
-            <p className="text-purple-800 text-xl">Current Weather</p>
+        <div className="container flex flex-col bg-purple-100 p-3 rounded-lg items-center w-1/2 pb-5 shadow-md">
+            <p className="text-purple-800 text-lg">Current Weather</p>
             {weatherData && (
                 <div className="flex flex-col items-center ">
-                    <p className="text-purple-800 text-md ">{weatherData.location.name}, </p>
-                    <p className="text-purple-800 text-md">{weatherData.location.country} </p>
-                    <p className="text-purple-800 text-md"> Local Time: {weatherData.location.localtime}</p>
+                    <p className="text-purple-800 text-md ">{weatherData.location.name} </p>
+                    <p className="text-purple-800 text-sm">{weatherData.location.region}, {weatherData.location.country} </p> {/*TODO:  maybe fix the comma if no region*/}
+                    <p className="text-purple-800 text-sm"> Local Time: {weatherData.location.localtime}</p>
                     <img className="w-40 h-40" src={weatherData.current.condition.icon} alt={weatherData.current.condition.text} />
                     
                     <p className="text-purple-800 text-4xl "> {weatherData.current.temp_c} °C 
