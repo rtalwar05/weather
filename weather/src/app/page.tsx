@@ -12,7 +12,7 @@ export default function Home() {
 
     <div>
       <p className="text-center text-lg p-4 m-2">
-       Enter a city name in the input field below to get the weather and map information.
+       Enter a city name below to get the weather and map information.
       </p>
       <div className="flex justify-center">
         <input
@@ -24,7 +24,7 @@ export default function Home() {
       </div>
       </div>
 
-      <div className="flex flex-col items-left justify-center m-10 mr-15">
+      <div className="flex flex-col justify-center m-20 w-160 h-100">
         <CurrentWeather />
         </div>
     </div>
