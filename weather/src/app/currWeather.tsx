@@ -2,13 +2,13 @@
 
 import React, { useEffect } from "react";
 import axios from "axios";
-import { useSearchParams } from "next/navigation";
+import { WeatherData } from "./weatherData"; // Assuming you have a WeatherData type defined
 
 
 export default function CurrentWeather({city}: {city: string})
 {
-    // get weather data
-    const [weatherData, setWeatherData] = React.useState(null);
+    
+    const [weatherData, setWeatherData] = React.useState<WeatherData | null>(null);
     const [loading, setLoading] = React.useState(true);
     const [error, setError] = React.useState<string | null>(null);
 
@@ -44,10 +44,12 @@ export default function CurrentWeather({city}: {city: string})
             <p className="text-purple-800 text-xl">Current Weather</p>
             {weatherData && (
                 <div className="flex flex-col items-center ">
-                    <p className="text-purple-800 text-lg ">Location: {weatherData.location.name}</p>
+                    <p className="text-purple-800 text-md ">{weatherData.location.name}, </p>
+                    <p className="text-purple-800 text-md">{weatherData.location.country} </p>
+                    <p className="text-purple-800 text-md"> Local Time: {weatherData.location.localtime}</p>
                     <img className="w-40 h-40" src={weatherData.current.condition.icon} alt={weatherData.current.condition.text} />
                     
-                    <p className="text-purple-800 text-4xl p-1"> {weatherData.current.temp_c} °C 
+                    <p className="text-purple-800 text-4xl "> {weatherData.current.temp_c} °C 
                         <span className="text-purple-800 text-sm"> |      {weatherData.current.temp_f} °F </span>
                     </p>
                     <p className="text-purple-800 text-lg pb-2"> {weatherData.current.condition.text}</p>
@@ -55,7 +57,7 @@ export default function CurrentWeather({city}: {city: string})
                     <p className="text-purple-800 text-lg">Wind: {weatherData.current.wind_kph} kph</p>
                     <p className = "text-purple-800 text-lg" >Feels Like: {weatherData.current.feelslike_c} °C </p>
                     <p className = "text-purple-800 text-lg" >UV: {weatherData.current.uv}</p>
-                    <a className="text-purple-800 text-md underline pt-7" href="/weather">See Full Forecast</a>
+                    <a className="text-purple-800 text-md underline pt-4" href="/weather">See Full Forecast</a>
                     <p className = "text-purple-800 text-sm " >Last Updated: {weatherData.current.last_updated} </p>
                     
                     

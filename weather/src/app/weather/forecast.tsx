@@ -22,7 +22,7 @@ export default function Forecast() {
                 );
                 setWeatherData(response.data);
                 setLoading(false);
-            } catch (err){ // TODO: see if this works, unsure about the type
+            } catch (err){ 
                 if (err instanceof Error) {
                 setError(err.message);
                 setLoading(false);
