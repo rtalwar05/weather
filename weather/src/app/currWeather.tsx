@@ -2,9 +2,10 @@
 
 import React, { useEffect } from "react";
 import axios from "axios";
+import { useSearchParams } from "next/navigation";
 
 
-export default function CurrentWeather()
+export default function CurrentWeather({city}: {city: string})
 {
     // get weather data
     const [weatherData, setWeatherData] = React.useState(null);
@@ -16,8 +17,8 @@ export default function CurrentWeather()
             try{
                 const response = await axios.get("http://api.weatherapi.com/v1/current.json", {
                     params: {
-                        key: process.env.NEXT_PUBLIC_WEATHER_API_KEY, // Ensure this is set in your .env file
-                        q: "Hong Kong", // You can change this to any location you want
+                        key: process.env.NEXT_PUBLIC_WEATHER_API_KEY,
+                        q: city, 
                     },
                 });
                 setWeatherData(response.data);
@@ -32,7 +33,7 @@ export default function CurrentWeather()
             
         }; 
         fetchWeatherData();
-    }, []);
+    }, [city]);
     
     if (loading) {
         return <div className="flex flex-col bg-purple-100"> Weather Loading... </div>;
@@ -55,7 +56,7 @@ export default function CurrentWeather()
                     <p className = "text-purple-800 text-lg" >Feels Like: {weatherData.current.feelslike_c} °C </p>
                     <p className = "text-purple-800 text-lg" >UV: {weatherData.current.uv}</p>
                     <a className="text-purple-800 text-md underline pt-7" href="/weather">See Full Forecast</a>
-                    <p className = "text-purple-800 text-sm " >Last Updated: {weatherData.current.last_updated}</p>
+                    <p className = "text-purple-800 text-sm " >Last Updated: {weatherData.current.last_updated} </p>
                     
                     
                 </div>
