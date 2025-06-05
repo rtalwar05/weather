@@ -6,7 +6,7 @@ import "./globals.css";
 const hostGrotesk = Host_Grotesk({
   variable: "--font-host-grotesk",
   subsets: ["latin"],
-  weight: "400",
+  weight: "400"
 });
 
 
