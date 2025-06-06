@@ -33,13 +33,14 @@ export default function Forecast() {
     }, []);
 
     if (loading) {
-        return <div className="flex flex-col bg-purple-100"> Weather Loading... </div>;
+        return <div className="flex flex-col"> Weather Loading... </div>;
     }
 
     return (
         <div className="flex flex-col ">
-            <h1 className="text-xl text-purple-600"> 3-day forecast: </h1>
+            <h1 className="text-x "> 3-day forecast: </h1>
     </div>
+    
     ); 
 }
 

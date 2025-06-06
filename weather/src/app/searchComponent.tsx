@@ -59,7 +59,7 @@ export default function SearchComponent( {city, setCity}: {city: string, setCity
             {suggestions.map((s,i)  => (
               <li 
                 key = {i}
-                className ="p-2 hover:bg-gray-100 cursor-pointer hover:underline"
+                className ="p-2 hover:bg-gray-100 cursor-pointer hover:underline text-black"
                 onClick={() => {
                   setInput(s.name);
                   handleClick(s);
