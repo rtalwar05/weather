@@ -35,7 +35,7 @@ export default function SearchComponent( {city, setCity}: {city: string, setCity
 
     return (
         <div>
-      <p className="text-center text-lg ">
+      <p className="text-center text-lg mb-2">
        Enter a city name below to get the weather and map information.
       </p>
 

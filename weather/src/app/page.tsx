@@ -1,5 +1,5 @@
 "use client";
-import Navbar from "./navbar";
+import Navbar from "./navBar";
 import React from "react";
 import CurrentWeather from "./currWeather";
 import SearchComponent from "./searchComponent";
@@ -12,7 +12,7 @@ export default function Home() {
     <div className="flex flex-col">
       <Navbar/>
     </div>
-    <div className="flex flex-col items-center justify-center mt-7">
+    <div className="flex flex-col items-center justify-center mt-4">
       <SearchComponent city = {city} setCity = {setCity} />
     </div>
 

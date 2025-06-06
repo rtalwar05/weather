@@ -1,5 +1,5 @@
 import React from "react";
-import Navbar from "../navbar";
+import Navbar from "../navBar";
 import SearchComponent from "../searchComponent";
 
 export default function MapPage() {
@@ -9,7 +9,7 @@ export default function MapPage() {
         <Navbar/> </div>
 
         <div className="flex flex-col items-center justify-center mt-7">
-                  <SearchComponent />
+                  <SearchComponent/>
                 </div>
   
     </>
