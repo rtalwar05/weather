@@ -8,7 +8,7 @@ export default function WeatherPage() {
 
   return (
     <>
-    <div className="flex flex-col h-screen bg-white">
+    <div className="flex flex-col h-screen">
     <div className="flex flex-col">
       <Navbar />
     </div>
@@ -17,7 +17,7 @@ export default function WeatherPage() {
           <SearchComponent/>  {/* TODO: Fix search components to include props */} 
           </div> 
     <div className="flex flex-col items-center justify-center mt-10">
-        <p className="text-purple-600 text-2xl">Weather Forecast</p>
+        <p className="text-2xl">Weather Forecast</p>
       <Forecast />
       
       </div>
