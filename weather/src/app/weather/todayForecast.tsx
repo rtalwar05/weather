@@ -46,7 +46,7 @@ export default function TodayForecast() {
   }, []);
 
   return (
-    <div className="container flex-col flex bg-purple-100 p-4 rounded-lg items-center shadow-md w-150 ">
+    <div className="container flex-col flex bg-purple-100 p-4 rounded-lg items-center shadow-md w-160 ">
       <h1 className="text-2xl font-bold text-purple-800 mb-1">Today&apos;s Weather Forecast</h1>
       {loading && <div className="flex flex-col ">Weather Loading...</div>}
       {error && <div className="flex flex-col">Error: {error}</div>}
