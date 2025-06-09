@@ -43,7 +43,8 @@ export default function SearchComponent({ city, setCity }: { city: string; setCi
         <input
           type="text"
           placeholder="City"
-          className="border border-gray-300 rounded p-2 w-1/2 shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-500 "
+          className="border border-gray-300 rounded p-2 w-1/2 shadow-sm focus:outline-none 
+          focus:ring-2 focus:ring-purple-500 "
           value={input}
           onChange={(e) => {
             setInput(e.target.value);
@@ -58,11 +59,14 @@ export default function SearchComponent({ city, setCity }: { city: string; setCi
         />
 
         {showSuggestions && suggestions.length > 0 && (
-          <ul className="absolute bg-white border border-gray-300 rounded shadow-lg mt-12 w-1/3 max-h-60 overflow-y-auto">
+          <ul
+            className="absolute bg-white border border-gray-300 rounded shadow-lg mt-12 w-1/3
+            max-h-60 overflow-y-auto"
+          >
             {suggestions.map((s, i) => (
               <li
                 key={i}
-                 className="p-2 hover:bg-gray-100 cursor-pointer hover:underline text-black"
+                className="p-2 hover:bg-gray-100 cursor-pointer hover:underline text-black"
                 onClick={() => {
                   setInput(s.name);
                   handleClick(s);

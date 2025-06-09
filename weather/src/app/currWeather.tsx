@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 'use client';
 
 import React, { useEffect } from 'react';
@@ -29,7 +30,7 @@ export default function CurrentWeather({ city }: { city: string }) {
       }
     };
     fetchWeatherData();
-  }, [city]);
+  }, [city, error]);
 
   if (loading) {
     return <div className="flex flex-col bg-purple-100"> Weather Loading... </div>;

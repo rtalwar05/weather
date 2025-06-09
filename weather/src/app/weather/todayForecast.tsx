@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import React from 'react';
 import axios from 'axios';
 import { useEffect } from 'react';
@@ -32,7 +33,7 @@ export default function TodayForecast() {
 
   return (
     <div className="container flex-col flex bg-purple-100 p-4 rounded-lg shadow-md items-center w-120">
-      <h1 className="text-2xl font-bold text-purple-800 mb-1">Today's Weather Forecast</h1>
+      <h1 className="text-2xl font-bold text-purple-800 mb-1">Today&apos;s Weather Forecast</h1>
       {loading && <div className="flex flex-col ">Weather Loading...</div>}
       {error && <div className="flex flex-col">Error: {error}</div>}
       {forecast &&

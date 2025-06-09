@@ -45,15 +45,27 @@ export interface WeatherCurrent {
   gust_kph: number;
 }
 
-<<<<<<< Updated upstream
-=======
+export interface WeatherData {
+  location: WeatherLocation;
+  current: WeatherCurrent;
+}
+
+export interface citySuggestion {
+  id: number;
+  name: string;
+  region: string;
+  country: string;
+  lat: number;
+  lon: number;
+  url: string;
+}
+
 export interface WeatherForecastDay {
   day: Day;
   astro: Astro;
   hour: Hour[];
   date: string;
 }
-
 export interface Day {
   maxtemp_c: number;
   maxtemp_f: number;
@@ -76,7 +88,6 @@ export interface Day {
   daily_chance_of_rain: number;
   daily_chance_of_snow: number;
 }
-
 export interface Astro {
   sunrise: string;
   sunset: string;
@@ -85,26 +96,9 @@ export interface Astro {
   moon_phase: string;
   moon_illumination: string;
 }
-
 export interface Hour {
   time: string;
   temp_c: number;
   temp_f: number;
   condition: WeatherCondition;
-}
-
->>>>>>> Stashed changes
-export interface WeatherData {
-  location: WeatherLocation;
-  current: WeatherCurrent;
-}
-
-export interface citySuggestion {
-  id: number;
-  name: string;
-  region: string;
-  country: string;
-  lat: number;
-  lon: number;
-  url: string;
 }
