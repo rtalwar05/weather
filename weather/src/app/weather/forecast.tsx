@@ -28,6 +28,13 @@ export default function TodayForecast() {
     };
     fetchForecast();
   }, []);
+  if (loading) {
+    return <div className="flex flex-col bg-purple-100 text-purple-800"> Weather Loading... </div>;
+  }
+  if (error) {
+    return <div className="flex flex-col bg-purple-100 text-purple-800"> Error: {error} </div>;
+  }
+
   return (
     <div className="container flex-col flex bg-purple-100 p-4 rounded-lg shadow-md items-center w-120">
       <h1 className="text-2xl font-bold text-purple-800 mb-1">Today&apos;s Weather Forecast</h1>
