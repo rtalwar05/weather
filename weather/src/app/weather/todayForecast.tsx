@@ -36,25 +36,39 @@ export default function TodayForecast() {
           <div key={index} className="text-purple-800 justify-center items-center mb-4">
             <h2 className="text-l font-bold text-center">{day.date}</h2>
             <p className="text-purple-800 text-lg text-center">{day.day.condition.text}</p>
-            <span className="flex flex-row items-center justify-between w-full text-center">
-              <span className="flex flex-col text-center">
-                <img className="w-40 h-40 object-contain" src={day.day.condition.icon} alt={day.day.condition.text} />
+            <span className="flex flex-row justify-center items-center w-full text-center">
+              <span className="flex flex-col items-center">
+                <img className="w-40 h-40 items-end" src={day.day.condition.icon} alt={day.day.condition.text} />
               </span>
               <span className="flex flex-col text-left">
                 <p className="text-purple-800 text-4xl ">
                   {day.day.avgtemp_c} °C
                   <span className="text-purple-800 text-sm"> | {day.day.avgtemp_f} °F </span>
                 </p>
-                <span>
-                  Max: {day.day.maxtemp_c}°C | Min: {day.day.mintemp_c}°C
+                <span className="text-sm">
+                  Min: {day.day.mintemp_c}°C | Max: {day.day.maxtemp_c}°C
                 </span>
-                <p className="text-purple-800 text-lg">Humidity: {day.day.avghumidity}%</p>
-                <p className="text-purple-800 text-lg">Wind: {day.day.maxwind_kph} kph</p>
+                <p className="text-purple-800 text-md">Humidity: {day.day.avghumidity}%</p>
+                <p className="text-purple-800 text-md">Wind: {day.day.maxwind_kph} kph</p>
+                <p className="text-purple-800 text-md">Precipitation: {day.day.totalprecip_mm} mm</p>
               </span>
             </span>
-            <span>
-              <p className="" />
-            </span>
+            <div className="flex flex-wrap justify-center items-center mt-4">
+              {day.hour
+                .filter((hour) => new Date(hour.time).getHours() % 3 === 0 && new Date(hour.time).getHours() < 24)
+                .map((hour, hourIndex) => (
+                  <div key={hourIndex} className="flex flex-col items-center mt-1.5 m-2">
+                    <p className="text-purple-800 text-sm">{hour.time.split(' ')[1]}</p>
+                    <img className="w-12 h-12 object-contain" src={hour.condition.icon} alt={hour.condition.text} />
+                    <p className="text-purple-800 text-sm">{hour.temp_c} °C</p>
+                    <p className="text-purple-800 text-sm">{hour.condition.text}</p>
+                  </div>
+                ))}
+            </div>
+            <div className="flex items-center justify-center">
+              <p className="text-purple-800 text-sm mr-40">Sunrise: {day.astro.sunrise} </p>
+              <p className="text-purple-800 text-sm"> Sunset: {day.astro.sunset}</p>
+            </div>
           </div>
         ))}
     </div>
