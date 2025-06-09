@@ -55,11 +55,10 @@ export default function CurrentWeather({ city }: { city: string }) {
             {weatherData.current.temp_c} °C
             <span className="text-purple-800 text-sm"> | {weatherData.current.temp_f} °F </span>
           </p>
-          <p className="text-purple-800 text-lg pb-2"> {weatherData.current.condition.text}</p>
-          <p className="text-purple-800 text-lg">Humidity: {weatherData.current.humidity}%</p>
-          <p className="text-purple-800 text-lg">Wind: {weatherData.current.wind_kph} kph</p>
-          <p className="text-purple-800 text-lg">Feels Like: {weatherData.current.feelslike_c} °C </p>
-          <p className="text-purple-800 text-lg">UV: {weatherData.current.uv}</p>
+          <p className="text-purple-800 text-md">Humidity: {weatherData.current.humidity}%</p>
+          <p className="text-purple-800 text-md">Wind: {weatherData.current.wind_kph} kph</p>
+          <p className="text-purple-800 text-md">Feels Like: {weatherData.current.feelslike_c} °C </p>
+          <p className="text-purple-800 text-md">UV: {weatherData.current.uv}</p>
           <a className="text-purple-800 text-md underline pt-4" href="/weather">
             See Full Forecast
           </a>

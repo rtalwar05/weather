@@ -26,6 +26,25 @@ export default function TodayForecast() {
     fetchForecast();
   }, []);
 
+  useEffect(() => {
+    const fetchCurrentWeather = async () => {
+      try {
+        const response = await axios.get('http://api.weatherapi.com/v1/current.json', {
+          params: {
+            key: process.env.NEXT_PUBLIC_WEATHER_API_KEY,
+            q: 'Hong Kong',
+          },
+        });
+        setCurrentWeather(response.data);
+      } catch (err) {
+        if (err instanceof Error) {
+          setError(err.message);
+        }
+      }
+    };
+    fetchCurrentWeather();
+  }, []);
+
   return (
     <div className="container flex-col flex bg-purple-100 p-4 rounded-lg items-center shadow-md w-150 ">
       <h1 className="text-2xl font-bold text-purple-800 mb-1">Today&apos;s Weather Forecast</h1>
@@ -34,26 +53,29 @@ export default function TodayForecast() {
       {forecast &&
         forecast.map((day, index) => (
           <div key={index} className="text-purple-800 justify-center items-center mb-4">
-            <h2 className="text-l font-bold text-center">{day.date}</h2>
-            <p className="text-purple-800 text-lg text-center">{day.day.condition.text}</p>
-            <span className="flex flex-row justify-center items-center w-full text-center">
+            <div>
+              <p className="text-center text-lg">{currWeather?.current.last_updated} </p>
+              <p className="text-purple-800 text-center text-lg">{day.day.condition.text}</p>
+            </div>
+            <span className="flex flex-row justify-center items-center w-full text-center mt-4">
               <span className="flex flex-col items-center">
                 <img className="w-40 h-40 items-end" src={day.day.condition.icon} alt={day.day.condition.text} />
               </span>
               <span className="flex flex-col text-left">
                 <p className="text-purple-800 text-4xl ">
-                  {day.day.avgtemp_c} °C
-                  <span className="text-purple-800 text-sm"> | {day.day.avgtemp_f} °F </span>
+                  {currWeather?.current.temp_c} °C
+                  <span className="text-purple-800 text-sm"> | {currWeather?.current.temp_f} °F </span>
                 </p>
                 <span className="text-sm">
                   Min: {day.day.mintemp_c}°C | Max: {day.day.maxtemp_c}°C
                 </span>
+                <p className="text-purple-800 text-md">Feels Like: {currWeather?.current.feelslike_c}</p>
                 <p className="text-purple-800 text-md">Humidity: {day.day.avghumidity}%</p>
                 <p className="text-purple-800 text-md">Wind: {day.day.maxwind_kph} kph</p>
                 <p className="text-purple-800 text-md">Precipitation: {day.day.totalprecip_mm} mm</p>
               </span>
             </span>
-            <div className="flex flex-wrap justify-center items-center mt-4">
+            <div className="flex flex-wrap justify-center items-center mt-8">
               {day.hour
                 .filter((hour) => new Date(hour.time).getHours() % 3 === 0 && new Date(hour.time).getHours() < 24)
                 .map((hour, hourIndex) => (
