@@ -7,7 +7,7 @@ export default function Navbar() {
       <div className="container mx-auto flex justify-between items-center">
         <h1 className="text-3xl font-semibold">City Info</h1>
         <div className="flex space-x-4">
-          <Link href=".." className="hover:text-purple-600">
+          <Link href="/" className="hover:text-purple-600">
             Home
           </Link>
           <Link href="/map" className="hover:text-purple-600">
