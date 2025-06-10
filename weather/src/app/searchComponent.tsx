@@ -43,7 +43,7 @@ export default function SearchComponent({ city, setCity }: { city: string; setCi
         <input
           type="text"
           placeholder="City"
-          className="border border-gray-300 rounded p-2 w-1/2 shadow-sm focus:outline-none 
+          className="border border-gray-300 rounded p-2 w-100 shadow-sm focus:outline-none 
           focus:ring-2 focus:ring-purple-500 "
           value={input}
           onChange={(e) => {
@@ -78,14 +78,6 @@ export default function SearchComponent({ city, setCity }: { city: string; setCi
             ))}
           </ul>
         )}
-
-        <button
-          className="ml-2 bg-purple-500 text-white rounded p-2 active:bg-purple-700 hover:bg-purple-600 shadow-md"
-          onClick={() => handleClick()}
-        >
-          {' '}
-          Get Information
-        </button>
       </div>
     </div>
   );
