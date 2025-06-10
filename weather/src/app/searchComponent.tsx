@@ -8,8 +8,8 @@ export default function SearchComponent({ city, setCity }: { city: string; setCi
   const [showSuggestions, setShowSuggestions] = useState(false);
 
   React.useEffect(() => {
-    if ((input ?? '').length < 3) {
-      //must have at least 3 characters to search
+    const MIN_INPUT_LENGTH = 3;
+    if ((input ?? '').length < MIN_INPUT_LENGTH) {
       setSuggestions([]);
       return;
     }
