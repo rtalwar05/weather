@@ -44,7 +44,7 @@ export default function SearchComponent({ city, setCity }: { city: string; setCi
           type="text"
           placeholder="City"
           className="border border-gray-300 rounded p-2 w-100 shadow-sm focus:outline-none 
-          focus:ring-2 focus:ring-purple-500 "
+          focus:ring-2 focus:ring-purple-500"
           value={input}
           onChange={(e) => {
             setInput(e.target.value);

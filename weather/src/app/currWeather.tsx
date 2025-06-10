@@ -51,7 +51,7 @@ export default function CurrentWeather({ city }: { city: string }) {
             src={`https:${weatherData.current.condition.icon}`}
             alt={weatherData.current.condition.text}
           />
-          <p className="text-purple-800 text-4xl ">
+          <p className="text-purple-800 text-4xl">
             {weatherData.current.temp_c} °C
             <span className="text-purple-800 text-sm"> | {weatherData.current.temp_f} °F </span>
           </p>
