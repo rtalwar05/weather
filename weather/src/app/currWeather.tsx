@@ -22,15 +22,12 @@ export default function CurrentWeather({ city }: { city: string }) {
         setWeatherData(response.data);
         setLoading(false);
       } catch (err) {
-        if (err instanceof Error) {
-          setError(err.message);
-          setLoading(false);
-          return <div className="flex flex-col bg-purple-100"> Error: {error} </div>;
-        }
+        setError(err instanceof Error ? err.message : 'An error occurred');
+        setLoading(false);
       }
     };
     fetchWeatherData();
-  }, [city, error]);
+  }, [city]);
 
   if (loading) {
     return <div className="flex flex-col bg-purple-100 text-purple-800"> Weather Loading... </div>;
