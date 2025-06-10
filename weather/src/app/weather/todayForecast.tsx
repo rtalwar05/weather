@@ -45,8 +45,15 @@ export default function TodayForecast() {
     fetchCurrentWeather();
   }, []);
 
+  if (loading) {
+    return <div className="flex flex-col bg-purple-100 text-purple-800"> Weather Loading... </div>;
+  }
+  if (error) {
+    return <div className="flex flex-col bg-purple-100 text-purple-800"> Error: {error} </div>;
+  }
+
   return (
-    <div className="container flex-col flex bg-purple-100 p-4 rounded-lg items-center shadow-md w-160 ">
+    <div className="container flex-col flex bg-purple-100 p-4 rounded-lg items-center shadow-md w-155 ">
       <h1 className="text-2xl font-bold text-purple-800 mb-1">Today&apos;s Weather Forecast</h1>
       {loading && <div className="flex flex-col ">Weather Loading...</div>}
       {error && <div className="flex flex-col">Error: {error}</div>}
@@ -87,7 +94,7 @@ export default function TodayForecast() {
                   </div>
                 ))}
             </div>
-            <div className="flex items-center justify-center">
+            <div className="flex items-center justify-center m-1.5">
               <p className="text-purple-800 text-sm mr-40">Sunrise: {day.astro.sunrise} </p>
               <p className="text-purple-800 text-sm"> Sunset: {day.astro.sunset}</p>
             </div>
