@@ -1,5 +1,5 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { citySuggestion } from './weatherData';
 
 export default function SearchComponent({ city, setCity }: { city: string; setCity: (city: string) => void }) {
@@ -7,7 +7,7 @@ export default function SearchComponent({ city, setCity }: { city: string; setCi
   const [suggestions, setSuggestions] = useState<citySuggestion[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
 
-  React.useEffect(() => {
+  useEffect(() => {
     const MIN_INPUT_LENGTH = 3;
     if ((input ?? '').length < MIN_INPUT_LENGTH) {
       setSuggestions([]);
