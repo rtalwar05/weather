@@ -1,7 +1,7 @@
 'use client';
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import { WeatherData } from './weatherData'; // Assuming you have a WeatherData type defined
+import { WeatherData } from './weatherData';
 import Image from 'next/image';
 
 export default function CurrentWeather({ city }: { city: string }) {
@@ -44,7 +44,6 @@ export default function CurrentWeather({ city }: { city: string }) {
           <p className="text-purple-800 text-sm">
             {weatherData.location.region}, {weatherData.location.country}{' '}
           </p>{' '}
-          {/*TODO:  maybe fix the comma if no region*/}
           <p className="text-purple-800 text-sm"> Local Time: {weatherData.location.localtime}</p>
           <Image
             width={160}

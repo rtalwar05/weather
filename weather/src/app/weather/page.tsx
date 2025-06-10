@@ -15,7 +15,7 @@ export default function WeatherPage() {
         </div>
 
         <div className="flex flex-col items-center justify-center mt-7">
-          <SearchComponent city={city} setCity={setCity} /> {/* TODO: Fix search components to include props */}
+          <SearchComponent city={city} setCity={setCity} />
         </div>
         <div className="flex flex-col mt-10">
           <Forecast />

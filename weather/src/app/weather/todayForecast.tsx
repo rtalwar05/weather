@@ -29,6 +29,12 @@ export default function TodayForecast() {
     };
     fetchForecast();
   }, []);
-
-  return <div>Forecast</div>;
+  if (loading) {
+    return <div className="flex flex-col bg-purple-100 text-purple-800"> Weather Loading... </div>;
+  }
+  if (error) {
+    return <div className="flex flex-col bg-purple-100 text-purple-800"> Error: {error} </div>;
+  }
+  return <div>{forecast && forecast[1].astro.moonrise}</div>;
+  // TEMPORARY CODE. CURRENTLY WORKING ON IN A DIFFERENT BRANCH
 }
