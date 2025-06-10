@@ -1,6 +1,5 @@
 'use client';
 import React, { useEffect, useState } from 'react';
-import axios from 'axios';
 import { WeatherData } from './weatherData';
 import Image from 'next/image';
 
@@ -12,13 +11,14 @@ export default function CurrentWeather({ city }: { city: string }) {
   useEffect(() => {
     const fetchWeatherData = async () => {
       try {
-        const response = await axios.get('http://api.weatherapi.com/v1/current.json', {
-          params: {
-            key: process.env.NEXT_PUBLIC_WEATHER_API_KEY,
-            q: city,
-          },
-        });
-        setWeatherData(response.data);
+        const response = await fetch(
+          `http://api.weatherapi.com/v1/current.json?key=${process.env.NEXT_PUBLIC_WEATHER_API_KEY}&q=${city}`,
+        );
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const data = await response.json();
+        setWeatherData(data);
         setLoading(false);
       } catch (err) {
         setError(err instanceof Error ? err.message : 'An error occurred');
@@ -29,10 +29,10 @@ export default function CurrentWeather({ city }: { city: string }) {
   }, [city]);
 
   if (loading) {
-    return <div className="flex flex-col bg-purple-100 text-purple-800"> Weather Loading... </div>;
+    return <div className="flex flex-col bg-purple-100 text-purple-800">Weather Loading...</div>;
   }
   if (error) {
-    return <div className="flex flex-col bg-purple-100 text-purple-800"> Error: {error} </div>;
+    return <div className="flex flex-col bg-purple-100 text-purple-800">Error: {error}</div>;
   }
 
   return (
