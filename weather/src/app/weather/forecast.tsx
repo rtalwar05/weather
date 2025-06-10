@@ -1,8 +1,9 @@
-/* eslint-disable @next/next/no-img-element */
 import React from 'react';
 import axios from 'axios';
 import { useEffect, useState } from 'react';
 import { WeatherForecastDay } from '../weatherData';
+import Image from 'next/image';
+
 export default function TodayForecast() {
   const [forecast, setForecast] = useState<WeatherForecastDay[]>();
   const [loading, setLoading] = useState(true);
@@ -44,7 +45,13 @@ export default function TodayForecast() {
         forecast.map((day, index) => (
           <div key={index} className="flex flex-col text-purple-800 items-center mb-4">
             <h2 className="text-l font-bold">{day.date}</h2>
-            <img className="w-24 h-24" src={day.day.condition.icon} alt={day.day.condition.text} />
+            <Image
+              width={160}
+              height={160}
+              className="w-24 h-24"
+              src={`https:${day.day.condition.icon}`}
+              alt={day.day.condition.text}
+            />
             <p className="text-purple-800 text-lg">{day.day.condition.text}</p>
             <p className="text-purple-800 text-4xl ">
               {day.day.avgtemp_c} °C

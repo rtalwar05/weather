@@ -1,9 +1,8 @@
-/* eslint-disable @next/next/no-img-element */
 'use client';
-
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { WeatherData } from './weatherData'; // Assuming you have a WeatherData type defined
+import Image from 'next/image';
 
 export default function CurrentWeather({ city }: { city: string }) {
   const [weatherData, setWeatherData] = useState<WeatherData | null>(null);
@@ -47,9 +46,10 @@ export default function CurrentWeather({ city }: { city: string }) {
           </p>{' '}
           {/*TODO:  maybe fix the comma if no region*/}
           <p className="text-purple-800 text-sm"> Local Time: {weatherData.location.localtime}</p>
-          <img
-            className="w-40 h-40"
-            src={weatherData.current.condition.icon}
+          <Image
+            width={160}
+            height={160}
+            src={`https:${weatherData.current.condition.icon}`}
             alt={weatherData.current.condition.text}
           />
           <p className="text-purple-800 text-4xl ">
