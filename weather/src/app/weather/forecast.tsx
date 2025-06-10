@@ -50,7 +50,7 @@ export default function TodayForecast() {
               alt={day.day.condition.text}
             />
             <p className="text-purple-800 text-lg">{day.day.condition.text}</p>
-            <p className="text-purple-800 text-4xl ">
+            <p className="text-purple-800 text-4xl">
               {day.day.avgtemp_c} °C
               <span className="text-purple-800 text-sm"> |{day.day.avgtemp_f} °F </span>
             </p>
