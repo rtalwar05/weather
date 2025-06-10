@@ -6,9 +6,9 @@ export default function SearchComponent({ city, setCity }: { city: string; setCi
   const [input, setInput] = useState(city);
   const [suggestions, setSuggestions] = useState<citySuggestion[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
+  const MIN_INPUT_LENGTH = 3;
 
   useEffect(() => {
-    const MIN_INPUT_LENGTH = 3;
     if ((input ?? '').length < MIN_INPUT_LENGTH) {
       setSuggestions([]);
       return;
