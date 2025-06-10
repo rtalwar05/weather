@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 
 export default function Navbar() {
   return (
@@ -6,15 +7,15 @@ export default function Navbar() {
       <div className="container mx-auto flex justify-between items-center">
         <h1 className="text-3xl font-semibold">City Info</h1>
         <div className="flex space-x-4">
-          <a href=".." className="hover:text-purple-600">
+          <Link href=".." className="hover:text-purple-600">
             Home
-          </a>
-          <a href="/map" className="hover:text-purple-600">
+          </Link>
+          <Link href="/map" className="hover:text-purple-600">
             Map
-          </a>
-          <a href="/weather" className="hover:text-purple-600">
+          </Link>
+          <Link href="/weather" className="hover:text-purple-600">
             Forecast
-          </a>
+          </Link>
         </div>
       </div>
     </nav>
