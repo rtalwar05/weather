@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element */
+import Image from 'next/image';
 import { WeatherForecastDay } from '../weatherData';
 export default function FutureForecast({ day }: { day: WeatherForecastDay }) {
   return (
@@ -9,7 +9,7 @@ export default function FutureForecast({ day }: { day: WeatherForecastDay }) {
           .map((hour, hourIndex) => (
             <div key={hourIndex} className="flex flex-col items-center text-center m-1 w-24">
               <p className="text-purple-800 text-sm">{hour.time.split(' ')[1]}</p>
-              <img className="w-12 h-12 object-contain" src={hour.condition.icon} alt={hour.condition.text} />
+              <Image width={48} height={48} src={`https:${hour.condition.icon}`} alt={hour.condition.text} />
               <p className="text-purple-800 text-sm text-center">{hour.temp_c}°C</p>
               <p className="text-purple-800 text-sm text-center min-h-8 flex items-center justify-center">
                 {hour.condition.text}
