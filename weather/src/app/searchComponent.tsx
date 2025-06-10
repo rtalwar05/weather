@@ -72,8 +72,7 @@ export default function SearchComponent({ city, setCity }: { city: string; setCi
                   handleClick(s);
                 }}
               >
-                {' '}
-                {s.name}, {s.region}, {s.country}{' '}
+                {s.name}, {s.region}, {s.country}
               </li>
             ))}
           </ul>

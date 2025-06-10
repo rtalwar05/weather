@@ -42,8 +42,8 @@ export default function CurrentWeather({ city }: { city: string }) {
         <div className="flex flex-col items-center ">
           <p className="text-purple-800 text-md ">{weatherData.location.name} </p>
           <p className="text-purple-800 text-sm">
-            {weatherData.location.region}, {weatherData.location.country}{' '}
-          </p>{' '}
+            {weatherData.location.region}, {weatherData.location.country}
+          </p>
           <p className="text-purple-800 text-sm"> Local Time: {weatherData.location.localtime}</p>
           <Image
             width={160}
@@ -52,7 +52,6 @@ export default function CurrentWeather({ city }: { city: string }) {
             alt={weatherData.current.condition.text}
           />
           <p className="text-purple-800 text-4xl ">
-            {' '}
             {weatherData.current.temp_c} °C
             <span className="text-purple-800 text-sm"> | {weatherData.current.temp_f} °F </span>
           </p>
