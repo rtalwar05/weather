@@ -1,11 +1,11 @@
 'use client';
-import React from 'react';
+import React, { useState } from 'react';
 import Navbar from '../navBar';
 import Forecast from './forecast';
 import SearchComponent from '../searchComponent';
 
 export default function WeatherPage() {
-  const [city, setCity] = React.useState<string>('');
+  const [city, setCity] = useState<string>('');
 
   return (
     <>

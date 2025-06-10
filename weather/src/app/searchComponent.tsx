@@ -1,11 +1,11 @@
 'use client';
-import React from 'react';
+import React, { useState } from 'react';
 import { citySuggestion } from './weatherData';
 
 export default function SearchComponent({ city, setCity }: { city: string; setCity: (city: string) => void }) {
-  const [input, setInput] = React.useState(city);
-  const [suggestions, setSuggestions] = React.useState<citySuggestion[]>([]);
-  const [showSuggestions, setShowSuggestions] = React.useState(false);
+  const [input, setInput] = useState(city);
+  const [suggestions, setSuggestions] = useState<citySuggestion[]>([]);
+  const [showSuggestions, setShowSuggestions] = useState(false);
 
   React.useEffect(() => {
     if ((input ?? '').length < 3) {

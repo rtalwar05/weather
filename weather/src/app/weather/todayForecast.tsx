@@ -1,13 +1,13 @@
 /* eslint-disable @next/next/no-img-element */
 import React from 'react';
 import axios from 'axios';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { WeatherForecastDay } from '../weatherData';
 
 export default function TodayForecast() {
-  const [forecast, setForecast] = React.useState<WeatherForecastDay[]>();
-  const [loading, setLoading] = React.useState(true);
-  const [error, setError] = React.useState<string | null>(null);
+  const [forecast, setForecast] = useState<WeatherForecastDay[]>();
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchForecast = async () => {
