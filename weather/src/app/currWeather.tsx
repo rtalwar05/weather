@@ -62,7 +62,7 @@ export default function CurrentWeather({ city }: { city: string }) {
           <a className="text-purple-800 text-md underline pt-4" href="/weather">
             See Full Forecast
           </a>
-          <p className="text-purple-800 text-sm ">Last Updated: {weatherData.current.last_updated} </p>
+          <p className="text-purple-800 text-sm">Last Updated: {weatherData.current.last_updated} </p>
         </div>
       )}
     </div>

@@ -56,7 +56,7 @@ export default function TodayForecast({ city }: { city: string }) {
   }
 
   return (
-    <div className="container flex-col flex bg-purple-100 p-4 rounded-lg items-center shadow-md w-155 h-135 ">
+    <div className="container flex-col flex bg-purple-100 p-4 rounded-lg items-center shadow-md w-155 h-135">
       <h1 className="text-2xl font-bold text-purple-800 mb-1">Today&apos;s Weather Forecast</h1>
       {loading && <div className="flex flex-col ">Weather Loading...</div>}
       {error && <div className="flex flex-col">Error: {error}</div>}
@@ -72,7 +72,7 @@ export default function TodayForecast({ city }: { city: string }) {
                 <Image width={160} height={160} src={`https:${day.day.condition.icon}`} alt={day.day.condition.text} />
               </span>
               <span className="flex flex-col text-left mt-2">
-                <p className="text-purple-800 text-4xl ">
+                <p className="text-purple-800 text-4xl">
                   {currWeather?.current.temp_c} °C
                   <span className="text-purple-800 text-sm"> | {currWeather?.current.temp_f} °F </span>
                 </p>
