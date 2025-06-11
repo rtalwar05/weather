@@ -5,7 +5,7 @@ import Forecast from './forecast';
 import SearchComponent from '../searchComponent';
 
 export default function WeatherPage() {
-  const [city, setCity] = useState<string>('');
+  const [city, setCity] = useState('Hong Kong');
 
   return (
     <>
@@ -16,9 +16,10 @@ export default function WeatherPage() {
 
         <div className="flex flex-col items-center justify-center mt-7">
           <SearchComponent city={city} setCity={setCity} />
+          <p className="text-md text-center text-purple-100 mt-3"> Showing weather in: {city} </p>
         </div>
-        <div className="flex flex-col mt-10">
-          <Forecast />
+        <div className="flex flex-col justify-center m-10 mt-20 w-160 h-100">
+          <Forecast city={city} />
         </div>
       </div>
     </>
