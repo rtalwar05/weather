@@ -3,17 +3,17 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { WeatherData, WeatherForecastDay } from '../weatherData';
 
-export default function TodayForecast() {
+export default function TodayForecast({ city }: { city: string }) {
   const [forecast, setForecast] = useState<WeatherForecastDay[]>();
   const [currWeather, setCurrentWeather] = useState<WeatherData>();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const apiKey = process.env.NEXT_PUBLIC_WEATHER_API_KEY;
 
   useEffect(() => {
     const fetchForecast = async () => {
       try {
-        const apiKey = process.env.NEXT_PUBLIC_WEATHER_API_KEY;
-        const url = `http://api.weatherapi.com/v1/forecast.json?key=${apiKey}&q=Hong%20Kong&days=1`;
+        const url = `http://api.weatherapi.com/v1/forecast.json?key=${apiKey}&q=${encodeURIComponent(city)}&days=1`;
         const response = await fetch(url);
         const data = await response.json();
         setForecast(data.forecast.forecastday);
@@ -26,13 +26,13 @@ export default function TodayForecast() {
       }
     };
     fetchForecast();
-  }, []);
+  }, [city, apiKey]);
 
   useEffect(() => {
     const fetchCurrentWeather = async () => {
       try {
         const response = await fetch(
-          `http://api.weatherapi.com/v1/current.json?key=${process.env.NEXT_PUBLIC_WEATHER_API_KEY}&q=Hong%20Kong`,
+          `http://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${encodeURIComponent(city)}`,
         );
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);
@@ -46,7 +46,7 @@ export default function TodayForecast() {
       }
     };
     fetchCurrentWeather();
-  }, []);
+  }, [city, apiKey]);
 
   if (loading) {
     return <div className="flex flex-col bg-purple-100 text-purple-800"> Weather Loading... </div>;
@@ -87,9 +87,12 @@ export default function TodayForecast() {
             </span>
             <div className="flex flex-nowrap justify-center items-center mt-6">
               {day.hour
-                .filter((hour) => new Date(hour.time).getHours() % 3 === 0 && new Date(hour.time).getHours() < 24)
+                .filter((hour) => {
+                  const hourOfDay = new Date(hour.time).getHours();
+                  return hourOfDay % 3 === 0 && hourOfDay !== 0 && hourOfDay < 24;
+                })
                 .map((hour, hourIndex) => (
-                  <div key={hourIndex} className="flex flex-col items-center text-center w-18">
+                  <div key={hourIndex} className="flex flex-col items-center text-center w-21">
                     <p className="text-purple-800 text-sm">{hour.time.split(' ')[1]}</p>
                     <Image width={48} height={48} src={`https:${hour.condition.icon}`} alt={hour.condition.text} />
                     <p className="text-purple-800 text-sm text-center">{hour.temp_c}°C</p>

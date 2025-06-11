@@ -1,26 +1,22 @@
 import React from 'react';
 import TodayForecast from './todayForecast';
 import FutureForecast from './futureForecast';
-import axios from 'axios';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { WeatherForecastDay } from '../weatherData';
 
-export default function Forecast() {
-  const [forecast, setForecast] = React.useState<WeatherForecastDay[]>();
-  const [loading, setLoading] = React.useState(true);
-  const [error, setError] = React.useState<string | null>(null);
+export default function Forecast({ city }: { city: string }) {
+  const [forecast, setForecast] = useState<WeatherForecastDay[]>();
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const APIkey = process.env.NEXT_PUBLIC_WEATHER_API_KEY;
 
   useEffect(() => {
     const fetchForecast = async () => {
       try {
-        const response = await axios.get('http://api.weatherapi.com/v1/forecast.json', {
-          params: {
-            key: process.env.NEXT_PUBLIC_WEATHER_API_KEY,
-            q: 'Hong Kong',
-            days: 3, // Fetching 3 days of forecast
-          },
-        });
-        setForecast(response.data.forecast.forecastday);
+        const url = `http://api.weatherapi.com/v1/forecast.json?key=${APIkey}&q=${city}&days=3`;
+        const response = await fetch(url);
+        const data = await response.json();
+        setForecast(data.forecast.forecastday);
         setLoading(false);
       } catch (err) {
         if (err instanceof Error) {
@@ -30,7 +26,7 @@ export default function Forecast() {
       }
     };
     fetchForecast();
-  });
+  }, [city, APIkey]);
 
   if (loading) {
     return <div className="flex flex-col bg-purple-100 text-purple-800"> Weather Loading... </div>;
@@ -42,7 +38,7 @@ export default function Forecast() {
   return (
     <div className="flex">
       <div className="flex flex-col m-2 mt-7">
-        <TodayForecast />
+        <TodayForecast city={city} />
       </div>
       <div className="flex flex-col m-4 mt-7">
         <div className="flex flex-col bg-purple-200 p-4 rounded-lg shadow-md w-170 h-59">
