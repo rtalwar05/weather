@@ -56,7 +56,7 @@ export default function TodayForecast({ city }: { city: string }) {
   }
 
   return (
-    <div className="container flex-col flex bg-purple-100 p-4 rounded-lg items-center shadow-md w-155 h-125 ">
+    <div className="container flex-col flex bg-purple-100 p-4 rounded-lg items-center shadow-md w-155 h-135 ">
       <h1 className="text-2xl font-bold text-purple-800 mb-1">Today&apos;s Weather Forecast</h1>
       {loading && <div className="flex flex-col ">Weather Loading...</div>}
       {error && <div className="flex flex-col">Error: {error}</div>}
@@ -67,11 +67,11 @@ export default function TodayForecast({ city }: { city: string }) {
               <p className="text-center text-lg">{currWeather?.current.last_updated} </p>
               <p className="text-purple-800 text-center text-lg">{day.day.condition.text}</p>
             </div>
-            <span className="flex flex-row justify-center items-center w-full text-center mt-2">
+            <span className="flex flex-row justify-center items-center w-full text-center mt-4">
               <span className="flex flex-col items-center">
                 <Image width={160} height={160} src={`https:${day.day.condition.icon}`} alt={day.day.condition.text} />
               </span>
-              <span className="flex flex-col text-left">
+              <span className="flex flex-col text-left mt-2">
                 <p className="text-purple-800 text-4xl ">
                   {currWeather?.current.temp_c} °C
                   <span className="text-purple-800 text-sm"> | {currWeather?.current.temp_f} °F </span>
@@ -85,7 +85,7 @@ export default function TodayForecast({ city }: { city: string }) {
                 <p className="text-purple-800 text-md">Precipitation: {day.day.totalprecip_mm} mm</p>
               </span>
             </span>
-            <div className="flex flex-nowrap justify-center items-center mt-6">
+            <div className="flex flex-nowrap justify-center items-center mt-10">
               {day.hour
                 .filter((hour) => {
                   const hourOfDay = new Date(hour.time).getHours();
@@ -102,7 +102,7 @@ export default function TodayForecast({ city }: { city: string }) {
                   </div>
                 ))}
             </div>
-            <div className="flex items-center justify-center m-4">
+            <div className="flex items-center justify-center m-4 mt-8">
               <p className="text-purple-800 text-sm mr-40">Sunrise: {day.astro.sunrise} </p>
               <p className="text-purple-800 text-sm"> Sunset: {day.astro.sunset}</p>
             </div>
