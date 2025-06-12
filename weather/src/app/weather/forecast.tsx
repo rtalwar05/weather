@@ -8,25 +8,24 @@ export default function Forecast({ city }: { city: string }) {
   const [forecast, setForecast] = useState<WeatherForecastDay[]>();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const APIkey = process.env.NEXT_PUBLIC_WEATHER_API_KEY;
 
   useEffect(() => {
     const fetchForecast = async () => {
       try {
-        const url = `http://api.weatherapi.com/v1/forecast.json?key=${APIkey}&q=${city}&days=3`;
-        const response = await fetch(url);
+        const response = await fetch(`/api/forecast?city=${encodeURIComponent(city)}`);
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
         const data = await response.json();
-        setForecast(data.forecast.forecastday);
+        setForecast(data.forecast?.forecastday);
         setLoading(false);
       } catch (err) {
-        if (err instanceof Error) {
-          setError(err.message);
-          setLoading(false);
-        }
+        setError(err instanceof Error ? err.message : 'An error occurred');
+        setLoading(false);
       }
     };
     fetchForecast();
-  }, [city, APIkey]);
+  }, [city]);
 
   if (loading) {
     return <div className="flex flex-col bg-purple-100 text-purple-800"> Weather Loading... </div>;
