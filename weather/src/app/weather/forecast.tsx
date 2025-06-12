@@ -48,7 +48,9 @@ export default function Forecast({ city }: { city: string }) {
               {forecast && forecast[1] && forecast[1].date}
             </p>
           </div>
-          {forecast && forecast[1] && <FutureForecast day={forecast[1]} />}
+          <div className="flex justify-center pt-4">
+            {forecast && forecast[1] && <FutureForecast day={forecast[1]} />}
+          </div>
         </div>
         <div className="flex flex-col mt-7 bg-purple-200 p-4 rounded-lg shadow-md w-170 h-64">
           <div className="flex align-center justify-between">
@@ -57,7 +59,9 @@ export default function Forecast({ city }: { city: string }) {
               {forecast && forecast[2] && forecast[2].date}
             </p>
           </div>
-          {forecast && forecast[2] && <FutureForecast day={forecast[2]} />}
+          <div className="flex justify-center pt-4">
+            {forecast && forecast[2] && <FutureForecast day={forecast[2]} />}
+          </div>
         </div>
       </div>
     </div>
