@@ -56,7 +56,7 @@ export default function TodayForecast({ city }: { city: string }) {
       <h1 className="text-2xl font-bold text-center text-purple-800 mb-1">Today&apos;s Weather Forecast</h1>
       {loading && <div className="flex flex-col flex-1 justify-center items-center">Weather Loading...</div>}
       {error && <div className="flex flex-col flex-1 justify-center items-center">Error: {error}</div>}
-      {forecast && forecast[0] && (
+      {forecast?.[0] && (
         <div className="flex flex-col flex-1 text-purple-800 justify-center items-center">
           <div>
             <p className="text-center text-lg">{currWeather?.current.last_updated}</p>
