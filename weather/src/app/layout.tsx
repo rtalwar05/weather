@@ -15,9 +15,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={hostGrotesk.className}>
-        <main>{children}</main>
+    <html lang="en" className="h-full">
+      <body className={`${hostGrotesk.className} h-full flex flex-col`}>
+        <main className="flex flex-col flex-1 min-h-screen">{children}</main>
       </body>
     </html>
   );
