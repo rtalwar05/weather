@@ -18,7 +18,7 @@ export default function WeatherPage() {
           <SearchComponent city={city} setCity={setCity} />
           <p className="text-md text-center text-purple-100 mt-3"> Showing weather in: {city} </p>
         </div>
-        <div className="flex flex-col justify-center m-10 mt-20 w-160 h-100">
+        <div className="flex flex-col justify-center w-full max-w-screen-xl mx-auto">
           <Forecast city={city} />
         </div>
       </div>

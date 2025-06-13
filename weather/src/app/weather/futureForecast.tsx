@@ -3,11 +3,11 @@ import { WeatherForecastDay } from '../weatherData';
 export default function FutureForecast({ day }: { day: WeatherForecastDay }) {
   return (
     <div className="container flex flex-col justify-center">
-      <div className="flex justify-center">
+      <div className="flex flex-row -flex-nowrap justify-center w-full overflow-x-auto">
         {day.hour
           .filter((hour) => new Date(hour.time).getHours() % 3 === 0 && new Date(hour.time).getHours() < 24)
           .map((hour, hourIndex) => (
-            <div key={hourIndex} className="flex flex-col items-center text-center m-1 w-24">
+            <div key={hourIndex} className="flex flex-col items-center text-center m-1 min-w-[80px] max-w-[120px]">
               <p className="text-purple-800 text-sm">{hour.time.split(' ')[1]}</p>
               <Image width={48} height={48} src={`https:${hour.condition.icon}`} alt={hour.condition.text} />
               <p className="text-purple-800 text-sm text-center">{hour.temp_c}°C</p>
