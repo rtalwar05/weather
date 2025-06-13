@@ -3,9 +3,9 @@ import Link from 'next/link';
 
 export default function Navbar() {
   return (
-    <nav className="navbar-custom p-4 shadow-md">
-      <div className="container mx-auto flex justify-between items-center">
-        <h1 className="text-3xl font-semibold">City Info</h1>
+    <nav className="navbar-custom p-4 shadow-md ">
+      <div className="flex justify-between items-center max-w-screen-xl mx-auto">
+        <h1 className="text-3xl">City Info</h1>
         <div className="flex space-x-4">
           <Link href="/" className="hover:text-purple-600">
             Home
@@ -13,7 +13,7 @@ export default function Navbar() {
           <Link href="/map" className="hover:text-purple-600">
             Map
           </Link>
-          <Link href="/weather" className="hover:text-purple-600">
+          <Link href="/weather" className="hover:text-purple-600 pr-1">
             Forecast
           </Link>
         </div>

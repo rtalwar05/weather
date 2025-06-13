@@ -9,20 +9,15 @@ export default function WeatherPage() {
 
   return (
     <>
-      <div className="flex flex-col h-screen">
-        <div className="flex flex-col">
+      <div className="flex flex-col w-full mt-20">
+        <div className="max-w-screen-xl ">
           <Navbar />
         </div>
-
-        <div className="flex flex-col items-center justify-center mt-7">
+        <div className="flex flex-col justify-center mb-4 ">
           <SearchComponent city={city} setCity={setCity} />
-          <p className="text-md text-center text-purple-100 mt-3"> Showing weather in: {city} </p>
+          <p className="text-md text-center text-purple-100"> Showing weather in: {city} </p>
         </div>
-        <div className="w-full">
-          <div className="w-full max-w-screen-xl mx-auto">
-            <Forecast city={city} />
-          </div>
-        </div>
+        <Forecast city={city} />
       </div>
     </>
   );

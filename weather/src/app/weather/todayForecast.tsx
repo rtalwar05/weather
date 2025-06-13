@@ -60,7 +60,7 @@ export default function TodayForecast({ city }: { city: string }) {
       {loading && <div className="flex flex-col ">Weather Loading...</div>}
       {error && <div className="flex flex-col">Error: {error}</div>}
       {forecast && forecast[0] && (
-        <div className="text-purple-800 justify-center items-center mb-4">
+        <div className="text-purple-800 justify-center items-center">
           <div>
             <p className="text-center text-lg">{currWeather?.current.last_updated} </p>
             <p className="text-purple-800 text-center text-lg">{forecast[0].day.condition.text}</p>
@@ -105,7 +105,7 @@ export default function TodayForecast({ city }: { city: string }) {
                 </div>
               ))}
           </div>
-          <div className="flex items-center justify-center mt-8 gap-x-10">
+          <div className="flex items-center justify-center mt-6 gap-x-10">
             <p className="text-purple-800 text-sm ">Sunrise: {forecast[0].astro.sunrise} </p>
             <p className="text-purple-800 text-sm"> Sunset: {forecast[0].astro.sunset}</p>
           </div>

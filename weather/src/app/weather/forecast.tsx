@@ -35,11 +35,11 @@ export default function Forecast({ city }: { city: string }) {
   }
 
   return (
-    <div className="flex flex-col md:flex-row gap-6 w-full justify-center items-stretch">
-      <div className="flex flex-col flex-1 mt-7 h-full">
+    <div className="flex flex-col md:flex-row gap-6 w-full justify-center items-stretch px-4 pb-3">
+      <div className="flex flex-col flex-1 h-full">
         <TodayForecast city={city} />
       </div>
-      <div className="flex flex-col flex-1 mt-7 gap-6 h-full">
+      <div className="flex flex-col flex-1 gap-6 h-full">
         <div className="flex flex-col bg-purple-200 p-4 rounded-lg shadow-md w-full">
           <div className="flex align-center justify-between">
             <p className="text-xl font-bold text-purple-800 mb-0.5 text-left"> Tomorrow:</p>

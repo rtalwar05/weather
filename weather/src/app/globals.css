@@ -20,6 +20,11 @@
 .navbar-custom {
   background: var(--navbar);
   color: var(--navbar-text);
+  position:fixed;
+  top:0;
+  left:0;
+  width: 100vw;
+  padding: 1rem;
 }
 
 body {
