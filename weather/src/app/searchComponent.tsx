@@ -14,7 +14,7 @@ export default function SearchComponent({ city, setCity }: { city: string; setCi
       return;
     }
     const controller = new AbortController();
-    fetch(`https://api.weatherapi.com/v1/search.json?key=${process.env.NEXT_PUBLIC_WEATHER_API_KEY}&q=${input}`, {
+    fetch(`/api/searchComponent?q=${encodeURIComponent(input)}`, {
       signal: controller.signal,
     })
       .then((res) => res.json())

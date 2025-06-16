@@ -11,9 +11,7 @@ export default function CurrentWeather({ city }: { city: string }) {
   useEffect(() => {
     const fetchWeatherData = async () => {
       try {
-        const response = await fetch(
-          `http://api.weatherapi.com/v1/current.json?key=${process.env.NEXT_PUBLIC_WEATHER_API_KEY}&q=${city}`,
-        );
+        const response = await fetch(`/api/currWeather?city=${encodeURIComponent(city)}`);
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);
         }
