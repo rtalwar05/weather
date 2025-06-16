@@ -2,7 +2,13 @@
 import React, { useState, useEffect } from 'react';
 import { citySuggestion } from './weatherData';
 
-export default function SearchComponent({ city, setCity }: { city: string; setCity: (city: string) => void }) {
+export default function SearchComponent({
+  city,
+  setCity,
+}: {
+  city: string;
+  setCity: (city: string, lat?: number, lon?: number) => void;
+}) {
   const [input, setInput] = useState(city);
   const [suggestions, setSuggestions] = useState<citySuggestion[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
@@ -27,7 +33,7 @@ export default function SearchComponent({ city, setCity }: { city: string; setCi
     if (suggestion) {
       const fullCity = `${suggestion.name}, ${suggestion.region || ''}, ${suggestion.country}`;
 
-      setCity(fullCity);
+      setCity(fullCity, suggestion.lat, suggestion.lon);
       setInput(fullCity);
     } else {
       setCity(input);
@@ -61,7 +67,7 @@ export default function SearchComponent({ city, setCity }: { city: string; setCi
         {showSuggestions && suggestions.length > 0 && (
           <ul
             className="absolute bg-white border border-gray-300 rounded shadow-lg mt-12 w-1/3
-            max-h-60 overflow-y-auto"
+            max-h-60 overflow-y-auto z-10"
           >
             {suggestions.map((s, i) => (
               <li
