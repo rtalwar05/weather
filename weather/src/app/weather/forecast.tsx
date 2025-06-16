@@ -35,26 +35,29 @@ export default function Forecast({ city }: { city: string }) {
   }
 
   return (
-    <div className="flex flex-col md:flex-row gap-6 w-full justify-center items-stretch p-4 h-full">
-      <div className="flex flex-col flex-1 h-full">
-        <TodayForecast city={city} />
-      </div>
-      <div className="flex flex-col flex-1 gap-6 h-full">
-        <div className="flex flex-col bg-purple-200 p-4 rounded-lg shadow-md w-full flex-1">
-          <div className="flex items-center justify-between">
-            <p className="text-xl font-bold text-purple-800 mb-0.5 text-left"> Tomorrow:</p>
-            <p className="text-purple-800 text-sm mb-2 text-right mt-2"> {forecast?.[1]?.date} </p>
-          </div>
-          {forecast?.[1] && <FutureForecast day={forecast[1]} />}
+    <>
+      <p className="text-md text-center text-purple-100"> Showing weather in: {city} </p>
+      <div className="flex flex-col md:flex-row gap-6 w-full justify-center items-stretch p-4 pt-7 h-full">
+        <div className="flex flex-col flex-1 h-full">
+          <TodayForecast city={city} />
         </div>
-        <div className="flex flex-col bg-purple-200 p-4 rounded-lg shadow-md w-full flex-1">
-          <div className="flex items-center justify-between">
-            <p className="text-xl font-bold text-purple-800 mb-0.5 text-left"> Day After:</p>
-            <p className="text-purple-800 text-sm mb-2 text-right mt-2"> {forecast?.[2]?.date} </p>
+        <div className="flex flex-col flex-1 gap-6 h-full">
+          <div className="flex flex-col bg-purple-200 p-4 rounded-lg shadow-md w-full flex-1">
+            <div className="flex items-center justify-between">
+              <p className="text-xl font-bold text-purple-800 mb-0.5 text-left"> Tomorrow:</p>
+              <p className="text-purple-800 text-sm mb-2 text-right mt-2"> {forecast?.[1]?.date} </p>
+            </div>
+            {forecast?.[1] && <FutureForecast day={forecast[1]} />}
           </div>
-          {forecast?.[2] && <FutureForecast day={forecast[2]} />}
+          <div className="flex flex-col bg-purple-200 p-4 rounded-lg shadow-md w-full flex-1">
+            <div className="flex items-center justify-between">
+              <p className="text-xl font-bold text-purple-800 mb-0.5 text-left"> Day After:</p>
+              <p className="text-purple-800 text-sm mb-2 text-right mt-2"> {forecast?.[2]?.date} </p>
+            </div>
+            {forecast?.[2] && <FutureForecast day={forecast[2]} />}
+          </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }

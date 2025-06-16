@@ -34,7 +34,7 @@ export default function CurrentWeather({ city }: { city: string }) {
   }
 
   return (
-    <div className="container flex flex-col bg-purple-100 p-3 rounded-lg items-center w-1/2 pb-5 shadow-md">
+    <div className="container flex flex-col bg-purple-100 p-3 rounded-lg items-center w-1/4 pt-5 m-10 ml-20 shadow-md">
       <p className="text-purple-800 text-lg">Current Weather</p>
       {weatherData && (
         <div className="flex flex-col items-center ">
@@ -57,10 +57,7 @@ export default function CurrentWeather({ city }: { city: string }) {
           <p className="text-purple-800 text-md">Wind: {weatherData.current.wind_kph} kph</p>
           <p className="text-purple-800 text-md">Feels Like: {weatherData.current.feelslike_c} °C </p>
           <p className="text-purple-800 text-md">UV: {weatherData.current.uv}</p>
-          <a className="text-purple-800 text-md underline pt-4" href="/weather">
-            See Full Forecast
-          </a>
-          <p className="text-purple-800 text-sm">Last Updated: {weatherData.current.last_updated} </p>
+          <p className="text-purple-800 text-sm py-5">Last Updated: {weatherData.current.last_updated} </p>
         </div>
       )}
     </div>

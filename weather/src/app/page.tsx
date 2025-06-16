@@ -2,22 +2,23 @@
 import Navbar from './navBar';
 import React, { useState } from 'react';
 import CurrentWeather from './currWeather';
+import Forecast from './weather/forecast';
 import SearchComponent from './searchComponent';
 
 export default function Home() {
   const [city, setCity] = useState('Hong Kong');
-  const [pageState , setPageState] = useState('currentWeather');
+  const [activeTab, setActiveTab] = useState<'home' | 'map' | 'forecast'>('home');
 
   return (
     <div>
-      <div className="flex flex-col">
-        <Navbar />
-      </div>
-      <div className="flex flex-col items-center justify-center pt-20">
+      <Navbar activeTab={activeTab} setActiveTab={setActiveTab} />
+      <div className="flex flex-col items-center justify-center pt-25">
         <SearchComponent city={city} setCity={setCity} />
       </div>
-      <div className="flex flex-col justify-center m-20 w-160 h-100">
-        <CurrentWeather city={city} />
+      <div className="p-4">
+        {activeTab === 'home' && <CurrentWeather city={city} />}
+        {activeTab === 'forecast' && <Forecast city={city} />}
+        {activeTab === 'map' && <div>Map Component</div>}
       </div>
     </div>
   );
