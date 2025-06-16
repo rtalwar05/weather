@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import CurrentWeather from './home/currWeather';
 import Forecast from './weather/forecast';
 import SearchComponent from './searchComponent';
+import GoogleMapComponent from './map/mapPage';
 
 export default function Home() {
   const [city, setCity] = useState('Hong Kong');
@@ -18,7 +19,13 @@ export default function Home() {
       <div className="p-4">
         {activeTab === 'home' && <CurrentWeather city={city} />}
         {activeTab === 'forecast' && <Forecast city={city} />}
-        {activeTab === 'map' && <div>Map Component</div>}
+        {activeTab === 'map' && (
+          <GoogleMapComponent
+            apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || ''}
+            center={{ lat: 22.3964, lng: 114.1095 }}
+            zoom={10}
+          />
+        )}
       </div>
     </div>
   );
