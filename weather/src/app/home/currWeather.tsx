@@ -34,7 +34,7 @@ export default function CurrentWeather({ city }: { city: string }) {
   }
 
   return (
-    <div className="container flex flex-col bg-purple-100 p-3 rounded-lg items-center w-1/4 pt-5 m-10 ml-20 shadow-md">
+    <div className="container flex flex-col bg-purple-100 p-3 rounded-lg items-center justify-center shadow-md">
       <p className="text-purple-800 text-lg">Current Weather</p>
       {weatherData && (
         <div className="flex flex-col items-center ">

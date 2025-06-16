@@ -1,11 +1,12 @@
 'use client';
 import Navbar from './navBar';
 import React, { useState } from 'react';
-import CurrentWeather from './home/currWeather';
+import HomeComponents from './home/homeComponents';
 import Forecast from './weather/forecast';
 import SearchComponent from './searchComponent';
 import GoogleMapComponent from './map/googleMapComponent';
 import { LoadScript } from '@react-google-maps/api';
+import CurrentWeather from './home/currWeather';
 
 export default function Home() {
   const [city, setCity] = useState('Hong Kong');
@@ -32,15 +33,18 @@ export default function Home() {
           />
         </div>
         <div className="p-4">
-          {activeTab === 'home' && <CurrentWeather city={city} />}
-          {activeTab === 'forecast' && <Forecast city={city} />}
-          {activeTab === 'map' && (
-            <GoogleMapComponent
-              apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || ''}
-              center={mapCenter}
-              zoom={zoom}
-            />
+          {activeTab === 'home' && (
+            <div className="flex flex-col md:flex-row w-full justify-center items-center pt-6">
+              <div className="flex-1/4 flex justify-center items-center">
+                <CurrentWeather city={city} />
+              </div>
+              <div className="flex-3/4 flex justify-center items-center">
+                <GoogleMapComponent center={mapCenter} zoom={zoom} width="1000px" height="500px" />
+              </div>
+            </div>
           )}
+          {activeTab === 'forecast' && <Forecast city={city} />}
+          {activeTab === 'map' && <GoogleMapComponent center={mapCenter} zoom={zoom} width="1200px" height="550px" />}
         </div>
       </div>
     </LoadScript>

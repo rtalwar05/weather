@@ -2,14 +2,15 @@
 import React from 'react';
 import { GoogleMap } from '@react-google-maps/api';
 interface MapProps {
-  apiKey: string;
   center: { lat: number; lng: number };
   zoom: number;
+  width: string;
+  height: string;
 }
-const GoogleMapComponent: React.FC<MapProps> = ({ center, zoom }) => {
+const GoogleMapComponent: React.FC<MapProps> = ({ center, zoom, width, height }) => {
   const containerStyle = {
-    width: '1200px',
-    height: '550px',
+    width: width,
+    height: height,
   };
   return (
     <div className="items-center justify-center flex flex-col pt-2">
