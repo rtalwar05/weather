@@ -1,7 +1,7 @@
 'use client';
 import Navbar from './navBar';
 import React, { useState } from 'react';
-import CurrentWeather from './currWeather';
+import CurrentWeather from './home/currWeather';
 import Forecast from './weather/forecast';
 import SearchComponent from './searchComponent';
 
