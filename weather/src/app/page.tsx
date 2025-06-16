@@ -1,7 +1,6 @@
 'use client';
 import Navbar from './navBar';
 import React, { useState } from 'react';
-import HomeComponents from './home/homeComponents';
 import Forecast from './weather/forecast';
 import SearchComponent from './searchComponent';
 import GoogleMapComponent from './map/googleMapComponent';
