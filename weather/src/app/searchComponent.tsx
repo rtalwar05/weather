@@ -23,7 +23,7 @@ export default function SearchComponent({
         .then((res) => res.json())
         .then((data: citySuggestion[]) => setSuggestions(data || []))
         .catch(() => {});
-    }, 400);
+    }, 200);
 
     fetchSuggestions();
     return () => {
