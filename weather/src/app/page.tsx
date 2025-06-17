@@ -31,10 +31,10 @@ export default function Home() {
             }}
           />
         </div>
-        <div className="">
+        <div className="m-2">
           {activeTab === 'home' && (
             <div className="flex flex-col md:flex-row w-full justify-center items-center pt-6">
-              <div className="flex-1/4 flex justify-center items-center">
+              <div className="flex-1/4 flex justify-center items-center px-4">
                 <CurrentWeather city={city} />
               </div>
               <div className="flex-3/4 flex justify-center items-center">
