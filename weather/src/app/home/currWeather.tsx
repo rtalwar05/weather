@@ -27,10 +27,10 @@ export default function CurrentWeather({ city }: { city: string }) {
   }, [city]);
 
   if (loading) {
-    return <div className="flex flex-col bg-lime-100 text-purple-800">Weather Loading...</div>;
+    return <div className="flex flex-col">Weather Loading...</div>;
   }
   if (error) {
-    return <div className="flex flex-col bg-lime-100 text-purple-800">Error: {error}</div>;
+    return <div className="flex flex-col">Error: {error}</div>;
   }
 
   return (

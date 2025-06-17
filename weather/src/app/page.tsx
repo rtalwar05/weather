@@ -17,7 +17,7 @@ export default function Home() {
     <LoadScript googleMapsApiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || ''}>
       <div>
         <Navbar activeTab={activeTab} setActiveTab={setActiveTab} />
-        <div className="flex flex-col items-center justify-center pt-25">
+        <div className="flex flex-col items-center justify-center pt-22">
           <SearchComponent
             city={city}
             setCity={(cityName, lat, lon) => {
@@ -31,7 +31,7 @@ export default function Home() {
             }}
           />
         </div>
-        <div className="p-4">
+        <div className="">
           {activeTab === 'home' && (
             <div className="flex flex-col md:flex-row w-full justify-center items-center pt-6">
               <div className="flex-1/4 flex justify-center items-center">

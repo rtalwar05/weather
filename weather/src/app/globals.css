@@ -6,7 +6,8 @@
   --mblue:#b4d6d3;
   --slate:#3b6062;
   --charcoal:#364958;
-  --background: #f9ffeb;
+  --ivory: #f9ffeb;
+  --background: var(--ivory);
   --foreground: var(--charcoal);
   --navbar: var(--cblue);
   --navbar-text: var(--charcoal);
@@ -15,10 +16,8 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #452d58;
-    --foreground: #ededed;
-    --navbar: #9ec4a7;
-    --navbar-text: #411a6b;
+    --background: var(--slate);
+    --foreground: var(--ivory);
   }
 }
 
@@ -34,6 +33,7 @@
 
 .curr-weather-custom {
   background: var(--teagreen);
+  color: var(--charcoal);
   padding: 1rem;
   border-radius: 0.5rem;
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
@@ -41,6 +41,7 @@
 
 .future-weather-custom {
   background: var(--mblue);
+  color: var(--charcoal);
   padding: 1rem;
   border-radius: 0.5rem;
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);

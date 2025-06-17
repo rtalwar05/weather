@@ -28,10 +28,10 @@ export default function Forecast({ city }: { city: string }) {
   }, [city]);
 
   if (loading) {
-    return <div className="flex flex-col curr-weather-custom"> Weather Loading... </div>;
+    return <div className="flex flex-col"> Weather Loading... </div>;
   }
   if (error) {
-    return <div className="flex flex-col curr-weather-custom"> Error: {error} </div>;
+    return <div className="flex flex-col"> Error: {error} </div>;
   }
 
   return (
