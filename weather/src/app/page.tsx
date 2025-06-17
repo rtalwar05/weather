@@ -31,19 +31,19 @@ export default function Home() {
             }}
           />
         </div>
-        <div className="m-2">
+        <div className="m-4 mx-10">
           {activeTab === 'home' && (
-            <div className="flex flex-col md:flex-row w-full justify-center items-center pt-6">
-              <div className="flex-1/4 flex justify-center items-center px-4">
+            <div className="flex w-full pt-10">
+              <div className="w-1/4 flex items-center justify-center">
                 <CurrentWeather city={city} />
               </div>
-              <div className="flex-3/4 flex justify-center items-center">
-                <GoogleMapComponent center={mapCenter} zoom={zoom} width="1000px" height="500px" />
+              <div className="w-3/4 h-full pl-10">
+                <GoogleMapComponent center={mapCenter} zoom={zoom} width="100%" height="500px" />
               </div>
             </div>
           )}
           {activeTab === 'forecast' && <Forecast city={city} />}
-          {activeTab === 'map' && <GoogleMapComponent center={mapCenter} zoom={zoom} width="1200px" height="550px" />}
+          {activeTab === 'map' && <GoogleMapComponent center={mapCenter} zoom={zoom} width="100%" height="550px" />}
         </div>
       </div>
     </LoadScript>

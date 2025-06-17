@@ -28,16 +28,16 @@ export default function Forecast({ city }: { city: string }) {
   }, [city]);
 
   if (loading) {
-    return <div className="flex flex-col"> Weather Loading... </div>;
+    return <div className="flex flex-col justify-b items-center text-center"> Weather Loading... </div>;
   }
   if (error) {
-    return <div className="flex flex-col"> Error: {error} </div>;
+    return <div className="flex flex-col justify-between items-center text-center"> Error: {error} </div>;
   }
 
   return (
     <>
       <p className=" text-md text-center"> Showing weather in: {city} </p>
-      <div className="flex flex-col md:flex-row gap-6 w-full justify-center items-stretch p-4 pt-7 h-full">
+      <div className="flex flex-col md:flex-row gap-6 w-full justify-center items-stretch p-3 h-full">
         <div className="flex flex-col flex-1 h-full mx-3">
           <TodayForecast city={city} />
         </div>

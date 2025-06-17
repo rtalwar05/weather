@@ -9,8 +9,8 @@ interface MapProps {
 }
 const GoogleMapComponent: React.FC<MapProps> = ({ center, zoom, width, height }) => {
   const containerStyle = {
-    width: width,
-    height: height,
+    width,
+    height,
   };
   return (
     <div className="items-center justify-center flex flex-col pt-2">

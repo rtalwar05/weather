@@ -50,7 +50,7 @@ export default function SearchComponent({
           type="text"
           placeholder="City"
           className="border border-gray-300 rounded p-2 w-100 shadow-sm focus:outline-none 
-          focus:ring-2 focus:ring-teal-700"
+          focus:ring-2 focus:ring-teal-600"
           value={input}
           onChange={(e) => {
             setInput(e.target.value);
