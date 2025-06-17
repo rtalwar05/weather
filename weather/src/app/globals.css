@@ -11,6 +11,7 @@
   --foreground: var(--charcoal);
   --navbar: var(--cblue);
   --navbar-text: var(--charcoal);
+  
   --font-family: hostGrotesk, Arial, Helvetica, sans-serif;
 }
 
@@ -45,6 +46,10 @@
   padding: 1rem;
   border-radius: 0.5rem;
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.font-coiny {
+  font-family: coiny, cursive;
 }
 
 body {
