@@ -27,37 +27,37 @@ export default function CurrentWeather({ city }: { city: string }) {
   }, [city]);
 
   if (loading) {
-    return <div className="flex flex-col bg-purple-100 text-purple-800">Weather Loading...</div>;
+    return <div className="flex flex-col bg-lime-100 text-purple-800">Weather Loading...</div>;
   }
   if (error) {
-    return <div className="flex flex-col bg-purple-100 text-purple-800">Error: {error}</div>;
+    return <div className="flex flex-col bg-lime-100 text-purple-800">Error: {error}</div>;
   }
 
   return (
-    <div className="container flex flex-col bg-purple-100 p-3 rounded-lg items-center justify-center shadow-md">
-      <p className="text-purple-800 text-lg">Current Weather</p>
+    <div className="curr-weather-custom container flex flex-col p-3 rounded-lg items-center justify-center shadow-md">
+      <p className="text-lg">Current Weather</p>
       {weatherData && (
         <div className="flex flex-col items-center ">
-          <p className="text-purple-800 text-md ">{weatherData.location.name} </p>
-          <p className="text-purple-800 text-sm">
+          <p className="text-md ">{weatherData.location.name} </p>
+          <p className="text-sm">
             {weatherData.location.region}, {weatherData.location.country}
           </p>
-          <p className="text-purple-800 text-sm"> Local Time: {weatherData.location.localtime}</p>
+          <p className="text-sm"> Local Time: {weatherData.location.localtime}</p>
           <Image
             width={160}
             height={160}
             src={`https:${weatherData.current.condition.icon}`}
             alt={weatherData.current.condition.text}
           />
-          <p className="text-purple-800 text-4xl">
+          <p className="text-4xl">
             {weatherData.current.temp_c} °C
-            <span className="text-purple-800 text-sm"> | {weatherData.current.temp_f} °F </span>
+            <span className="text-sm"> | {weatherData.current.temp_f} °F </span>
           </p>
-          <p className="text-purple-800 text-md">Humidity: {weatherData.current.humidity}%</p>
-          <p className="text-purple-800 text-md">Wind: {weatherData.current.wind_kph} kph</p>
-          <p className="text-purple-800 text-md">Feels Like: {weatherData.current.feelslike_c} °C </p>
-          <p className="text-purple-800 text-md">UV: {weatherData.current.uv}</p>
-          <p className="text-purple-800 text-sm py-5">Last Updated: {weatherData.current.last_updated} </p>
+          <p className="text-md">Humidity: {weatherData.current.humidity}%</p>
+          <p className="text-md">Wind: {weatherData.current.wind_kph} kph</p>
+          <p className="text-md">Feels Like: {weatherData.current.feelslike_c} °C </p>
+          <p className="text-md">UV: {weatherData.current.uv}</p>
+          <p className="text-sm py-5">Last Updated: {weatherData.current.last_updated} </p>
         </div>
       )}
     </div>

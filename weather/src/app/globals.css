@@ -1,10 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --background: ##faf5ff;
-  --foreground: #171717;
-  --navbar: #d8b4fe;
-  --navbar-text: #6b21a8;
+  --teagreen:#c9e4ca;
+  --cblue:#87bba2;
+  --mblue:#b4d6d3;
+  --slate:#3b6062;
+  --charcoal:#364958;
+  --background: #f9ffeb;
+  --foreground: var(--charcoal);
+  --navbar: var(--cblue);
+  --navbar-text: var(--charcoal);
   --font-family: hostGrotesk, Arial, Helvetica, sans-serif;
 }
 
@@ -12,7 +17,7 @@
   :root {
     --background: #452d58;
     --foreground: #ededed;
-    --navbar: #ad86cd;
+    --navbar: #9ec4a7;
     --navbar-text: #411a6b;
   }
 }
@@ -25,6 +30,20 @@
   left:0;
   width: 100vw;
   padding: 1rem;
+}
+
+.curr-weather-custom {
+  background: var(--teagreen);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.future-weather-custom {
+  background: var(--mblue);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
 body {

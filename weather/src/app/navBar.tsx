@@ -13,19 +13,19 @@ export default function Navbar({ activeTab, setActiveTab }: NavbarProps) {
         <h1 className="text-3xl">City Info</h1>
         <div className="flex space-x-4">
           <button
-            className={`hover:text-purple-600 ${activeTab === 'home' ? 'text-purple-600' : ''}`}
+            className={`hover:text-teal-700 ${activeTab === 'home' ? 'text-teal-700' : ''}`}
             onClick={() => setActiveTab('home')}
           >
             Home
           </button>
           <button
-            className={`hover:text-purple-600 ${activeTab === 'map' ? 'text-purple-600' : ''}`}
+            className={`hover:text-teal-700 ${activeTab === 'map' ? 'text-teal-700' : ''}`}
             onClick={() => setActiveTab('map')}
           >
             Map
           </button>
           <button
-            className={`hover:text-purple-600 ${activeTab === 'forecast' ? 'text-purple-600' : ''}`}
+            className={`hover:text-teal-700  ${activeTab === 'forecast' ? 'text-teal-700' : ''}`}
             onClick={() => setActiveTab('forecast')}
           >
             Forecast
