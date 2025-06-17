@@ -1,6 +1,7 @@
 'use client';
 import React, { useState, useEffect } from 'react';
 import { citySuggestion } from './weatherData';
+import { debounce } from 'lodash';
 
 export default function SearchComponent({
   city,
@@ -12,21 +13,23 @@ export default function SearchComponent({
   const [input, setInput] = useState(city);
   const [suggestions, setSuggestions] = useState<citySuggestion[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
-  const MIN_INPUT_LENGTH = 3;
 
   useEffect(() => {
-    if ((input ?? '').length < MIN_INPUT_LENGTH) {
-      setSuggestions([]);
-      return;
-    }
     const controller = new AbortController();
-    fetch(`/api/searchComponent?q=${encodeURIComponent(input)}`, {
-      signal: controller.signal,
-    })
-      .then((res) => res.json())
-      .then((data: citySuggestion[]) => setSuggestions(data || []))
-      .catch(() => {});
-    return () => controller.abort();
+    const fetchSuggestions = debounce(() => {
+      fetch(`/api/searchComponent?q=${encodeURIComponent(input)}`, {
+        signal: controller.signal,
+      })
+        .then((res) => res.json())
+        .then((data: citySuggestion[]) => setSuggestions(data || []))
+        .catch(() => {});
+    }, 400);
+
+    fetchSuggestions();
+    return () => {
+      controller.abort();
+      fetchSuggestions.cancel();
+    };
   }, [input]);
 
   function handleClick(suggestion?: citySuggestion) {
