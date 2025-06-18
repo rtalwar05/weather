@@ -10,7 +10,7 @@ export default function Navbar({ activeTab, setActiveTab }: NavbarProps) {
   return (
     <nav className="navbar-custom p-4 shadow-md ">
       <div className="flex justify-between items-center max-w-screen-xl mx-auto">
-        <h1 className="text-3xl font-coiny text-teal-100">The Weather</h1>
+        <h1 className="text-3xl font-coiny text-teal-100 m-1">The Weather</h1>
         <div className="flex space-x-4">
           <button
             className={`hover:text-teal-700 ${activeTab === 'home' ? 'text-teal-700' : ''}`}
