@@ -8,10 +8,10 @@ export default function FutureForecast({ day }: { day: WeatherForecastDay }) {
           .filter((hour) => new Date(hour.time).getHours() % 3 === 0 && new Date(hour.time).getHours() < 24)
           .map((hour, hourIndex) => (
             <div key={hourIndex} className="flex flex-col items-center text-center min-w-[80px] max-w-[120px]">
-              <p className="text-purple-800 text-sm">{hour.time.split(' ')[1]}</p>
+              <p className="text-sm">{hour.time.split(' ')[1]}</p>
               <Image width={48} height={48} src={`https:${hour.condition.icon}`} alt={hour.condition.text} />
-              <p className="text-purple-800 text-sm text-center">{hour.temp_c}°C</p>
-              <p className="text-purple-800 text-sm text-center min-h-8 flex items-center justify-center">
+              <p className="text-sm text-center">{hour.temp_c}°C</p>
+              <p className="text-sm text-center min-h-8 flex items-center justify-center">
                 {hour.condition.text.replace(' in area', '')}
               </p>
             </div>

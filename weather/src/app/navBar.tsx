@@ -1,21 +1,35 @@
+'use client';
 import React from 'react';
-import Link from 'next/link';
 
-export default function Navbar() {
+interface NavbarProps {
+  activeTab: 'home' | 'map' | 'forecast';
+  setActiveTab: (tab: 'home' | 'map' | 'forecast') => void;
+}
+
+export default function Navbar({ activeTab, setActiveTab }: NavbarProps) {
   return (
     <nav className="navbar-custom p-4 shadow-md ">
       <div className="flex justify-between items-center max-w-screen-xl mx-auto">
-        <h1 className="text-3xl">City Info</h1>
+        <h1 className="text-3xl font-coiny text-teal-100 m-1">The Weather</h1>
         <div className="flex space-x-4">
-          <Link href="/" className="hover:text-purple-600">
+          <button
+            className={`hover:text-teal-700 ${activeTab === 'home' ? 'text-teal-700' : ''}`}
+            onClick={() => setActiveTab('home')}
+          >
             Home
-          </Link>
-          <Link href="/map" className="hover:text-purple-600">
+          </button>
+          <button
+            className={`hover:text-teal-700 ${activeTab === 'map' ? 'text-teal-700' : ''}`}
+            onClick={() => setActiveTab('map')}
+          >
             Map
-          </Link>
-          <Link href="/weather" className="hover:text-purple-600 pr-1">
+          </button>
+          <button
+            className={`hover:text-teal-700  ${activeTab === 'forecast' ? 'text-teal-700' : ''}`}
+            onClick={() => setActiveTab('forecast')}
+          >
             Forecast
-          </Link>
+          </button>
         </div>
       </div>
     </nav>
