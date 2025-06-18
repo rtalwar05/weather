@@ -33,11 +33,11 @@ export default function Home() {
         </div>
         <div className="m-4 mx-10">
           {activeTab === 'home' && (
-            <div className="flex w-full pt-10">
-              <div className="w-1/4 flex items-center justify-center">
+            <div className="flex flex-col md:flex-row justify-center items-stretch w-full pt-10">
+              <div className="w-full md:w-1/4 flex items-center justify-center mb-6 md:mb-0">
                 <CurrentWeather city={city} />
               </div>
-              <div className="w-3/4 h-full pl-10">
+              <div className="w-full md:w-3/4 h-full md:pl-10">
                 <GoogleMapComponent center={mapCenter} zoom={zoom} width="100%" height="500px" />
               </div>
             </div>
