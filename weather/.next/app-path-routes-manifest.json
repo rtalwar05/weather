@@ -1,0 +1,8 @@
+{
+  "/api/currWeather/route": "/api/currWeather",
+  "/_not-found/page": "/_not-found",
+  "/favicon.ico/route": "/favicon.ico",
+  "/api/forecast/route": "/api/forecast",
+  "/api/searchComponent/route": "/api/searchComponent",
+  "/page": "/"
+}
