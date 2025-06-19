@@ -1,24 +1,51 @@
 'use client';
 import Navbar from './navBar';
 import React, { useState } from 'react';
-import CurrentWeather from './currWeather';
+import Forecast from './weather/forecast';
 import SearchComponent from './searchComponent';
+import GoogleMapComponent from './map/googleMapComponent';
+import { LoadScript } from '@react-google-maps/api';
+import CurrentWeather from './home/currWeather';
 
 export default function Home() {
   const [city, setCity] = useState('Hong Kong');
+  const [activeTab, setActiveTab] = useState<'home' | 'map' | 'forecast'>('home');
+  const [mapCenter, setMapCenter] = useState<{ lat: number; lng: number }>({ lat: 22.3964, lng: 114.1095 });
+  const [zoom, setZoom] = useState(12);
 
   return (
-    <div>
-      <div className="flex flex-col">
-        <Navbar />
+    <LoadScript googleMapsApiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || ''}>
+      <div>
+        <Navbar activeTab={activeTab} setActiveTab={setActiveTab} />
+        <div className="flex flex-col items-center justify-center pt-22">
+          <SearchComponent
+            city={city}
+            setCity={(cityName, lat, lon) => {
+              setCity(cityName);
+              if (lat && lon) {
+                setMapCenter({ lat, lng: lon });
+                setZoom(12);
+              } else {
+                setZoom(12);
+              }
+            }}
+          />
+        </div>
+        <div className="m-4 mx-10">
+          {activeTab === 'home' && (
+            <div className="flex flex-col md:flex-row justify-center items-stretch w-full pt-10">
+              <div className="w-full md:w-1/4 flex items-center justify-center mb-6 md:mb-0">
+                <CurrentWeather city={city} />
+              </div>
+              <div className="w-full md:w-3/4 h-full md:pl-10">
+                <GoogleMapComponent center={mapCenter} zoom={zoom} width="100%" height="500px" />
+              </div>
+            </div>
+          )}
+          {activeTab === 'forecast' && <Forecast city={city} />}
+          {activeTab === 'map' && <GoogleMapComponent center={mapCenter} zoom={zoom} width="100%" height="550px" />}
+        </div>
       </div>
-      <div className="flex flex-col items-center justify-center mt-4">
-        <SearchComponent city={city} setCity={setCity} />
-      </div>
-
-      <div className="flex flex-col justify-center m-20 w-160 h-100">
-        <CurrentWeather city={city} />
-      </div>
-    </div>
+    </LoadScript>
   );
 }
