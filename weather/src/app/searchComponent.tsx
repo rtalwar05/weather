@@ -70,11 +70,6 @@ export default function SearchComponent({
             setInput(e.target.value);
             setShowSuggestions(true);
           }}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') {
-              handleClick();
-            }
-          }}
           autoComplete="off"
         />
 
