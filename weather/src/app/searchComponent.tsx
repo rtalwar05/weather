@@ -1,5 +1,5 @@
 'use client';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { citySuggestion } from './weatherData';
 import { debounce } from 'lodash';
 
@@ -13,6 +13,7 @@ export default function SearchComponent({
   const [input, setInput] = useState(city);
   const [suggestions, setSuggestions] = useState<citySuggestion[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
+  const sessionID = useRef(Math.random().toString(36).substring(2, 15));
 
   useEffect(() => {
     const controller = new AbortController();
@@ -38,7 +39,7 @@ export default function SearchComponent({
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify(suggestion),
+      body: JSON.stringify({ ...suggestion, sessionID: sessionID.current }),
     });
   }
 
