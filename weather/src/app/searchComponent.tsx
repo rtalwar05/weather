@@ -32,12 +32,23 @@ export default function SearchComponent({
     };
   }, [input]);
 
+  async function addSuggestionToHistory(suggestion: citySuggestion) {
+    await fetch('/api/neon', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(suggestion),
+    });
+  }
+
   function handleClick(suggestion?: citySuggestion) {
     if (suggestion) {
       const fullCity = `${suggestion.name}, ${suggestion.region || ''}, ${suggestion.country}`;
 
       setCity(fullCity, suggestion.lat, suggestion.lon);
       setInput(fullCity);
+      addSuggestionToHistory(suggestion);
     } else {
       setCity(input);
     }

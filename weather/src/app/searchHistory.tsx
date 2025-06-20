@@ -1,3 +1,4 @@
+/*
 export default function SearchHistory({ city, setCity }: { city: string; setCity: (city: string) => void }) {
   return (
     <>
@@ -5,3 +6,4 @@ export default function SearchHistory({ city, setCity }: { city: string; setCity
     </>
   );
 }
+*/
