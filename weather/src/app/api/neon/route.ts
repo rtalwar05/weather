@@ -3,7 +3,7 @@ import { neon } from '@neondatabase/serverless';
 
 export async function POST(req: NextRequest) {
   const sql = neon(process.env.DATABASE_URL || '');
-  const { name, region, country, lat, lon, sessionID, time } = await req.json();
+  const { name, region, country, lat, lon, sessionID } = await req.json();
 
   await sql`CREATE TABLE IF NOT EXISTS search_history 
   (time TIMESTAMP, session TEXT, name TEXT, country TEXT, region TEXT, lat FLOAT, lon FLOAT)`;
@@ -17,8 +17,15 @@ export async function GET(req: NextRequest) {
   const sql = neon(process.env.DATABASE_URL || '');
   const sessionID = req.nextUrl.searchParams.get('sessionID');
 
-  const result = await sql`SELECT DISTINCT * FROM search_history 
-  WHERE session = ${sessionID} ORDER BY time DESC LIMIT 5`;
+  const result = await sql`WITH ranked_searches AS
+   (SELECT *, ROW_NUMBER() OVER (PARTITION BY name ORDER BY TIME DESC) AS row_num
+   FROM search_history
+   WHERE session = ${sessionID}) 
+   SELECT name, region, country, lat, lon
+   FROM ranked_searches
+   WHERE row_num = 1
+   ORDER BY time DESC
+   LIMIT 5`;
 
   return NextResponse.json(result || []);
 }
