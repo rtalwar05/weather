@@ -1,7 +1,7 @@
 'use client';
 import React, { useState, useEffect, useRef } from 'react';
 import { citySuggestion } from './weatherData';
-import { debounce, set } from 'lodash';
+import { debounce } from 'lodash';
 
 export default function SearchComponent({
   city,

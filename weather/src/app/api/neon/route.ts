@@ -14,15 +14,10 @@ export async function POST(req: NextRequest) {
 }
 
 export async function GET(req: NextRequest) {
-  try {
-    const sql = neon(process.env.DATABASE_URL || '');
-    const sessionID = req.nextUrl.searchParams.get('sessionID');
+  const sql = neon(process.env.DATABASE_URL || '');
+  const sessionID = req.nextUrl.searchParams.get('sessionID');
 
-    const result = await sql`SELECT * FROM search_history WHERE session = ${sessionID}`;
+  const result = await sql`SELECT DISTINCT * FROM search_history WHERE session = ${sessionID}`;
 
-    return NextResponse.json(result || []);
-  } catch (error) {
-    console.error('Error fetching search history:', error);
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
-  }
+  return NextResponse.json(result || []);
 }
