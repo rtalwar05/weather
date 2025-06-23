@@ -1,7 +1,7 @@
 'use client';
 import React, { useState, useEffect, useRef } from 'react';
 import { citySuggestion } from './weatherData';
-import { debounce } from 'lodash';
+import { debounce, set } from 'lodash';
 
 export default function SearchComponent({
   city,
@@ -11,8 +11,13 @@ export default function SearchComponent({
   setCity: (city: string, lat?: number, lon?: number) => void;
 }) {
   const [input, setInput] = useState(city);
+
   const [suggestions, setSuggestions] = useState<citySuggestion[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
+
+  const [history, setHistory] = useState<citySuggestion[]>([]);
+  const [showHistory, setShowHistory] = useState(false);
+
   const sessionID = useRef(Math.random().toString(36).substring(2, 15));
 
   useEffect(() => {
@@ -43,6 +48,15 @@ export default function SearchComponent({
     });
   }
 
+  async function fetchHistory() {
+    const res = await fetch(`/api/neon?sessionID=${encodeURIComponent(sessionID.current)}`, {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+    });
+    const data = await res.json();
+    setHistory(data || []);
+  }
+
   function handleClick(suggestion?: citySuggestion) {
     if (suggestion) {
       const fullCity = `${suggestion.name}, ${suggestion.region || ''}, ${suggestion.country}`;
@@ -67,12 +81,40 @@ export default function SearchComponent({
           className="border border-gray-300 rounded p-2 w-100 shadow-sm focus:outline-none 
           focus:ring-2 focus:ring-teal-600"
           value={input}
+          onFocus={() => {
+            fetchHistory();
+            setShowHistory(true);
+          }}
+          onBlur={() => {
+            setTimeout(() => setShowHistory(false), 200);
+          }}
           onChange={(e) => {
             setInput(e.target.value);
             setShowSuggestions(true);
           }}
           autoComplete="off"
         />
+
+        {showHistory && history.length > 0 && (
+          <ul
+            className="absolute bg-white border border-gray-300 rounded shadow-lg mt-12 w-1/3
+            max-h-60 overflow-y-auto z-10"
+          >
+            {history.map((h, i) => (
+              <li
+                key={i}
+                className="p-2 hover:bg-gray-100 cursor-pointer hover:underline text-black"
+                onClick={() => {
+                  setInput(h.name);
+                  handleClick(h);
+                  setShowHistory(false);
+                }}
+              >
+                {h.name}, {h.region}, {h.country}
+              </li>
+            ))}
+          </ul>
+        )}
 
         {showSuggestions && suggestions.length > 0 && (
           <ul
