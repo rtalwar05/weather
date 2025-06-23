@@ -91,6 +91,7 @@ export default function SearchComponent({
           onChange={(e) => {
             setInput(e.target.value);
             setShowSuggestions(true);
+            setShowHistory(false);
           }}
           autoComplete="off"
         />

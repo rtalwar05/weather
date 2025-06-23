@@ -6,8 +6,8 @@ export async function POST(req: NextRequest) {
   const { name, region, country, lat, lon, sessionID } = await req.json();
 
   await sql`CREATE TABLE IF NOT EXISTS search_history 
-  (session TEXT, city TEXT, country TEXT, region TEXT, lat FLOAT, lon FLOAT)`;
-  await sql`INSERT INTO search_history (session, city, region, country, lat, lon)
+  (session TEXT, name TEXT, country TEXT, region TEXT, lat FLOAT, lon FLOAT)`;
+  await sql`INSERT INTO search_history (session, name, region, country, lat, lon)
    VALUES (${sessionID},${name}, ${region}, ${country}, ${lat}, ${lon})`;
 
   return NextResponse.json({ success: true });
