@@ -2,8 +2,8 @@
 import React from 'react';
 
 interface NavbarProps {
-  activeTab: 'home' | 'map' | 'forecast';
-  setActiveTab: (tab: 'home' | 'map' | 'forecast') => void;
+  activeTab: 'home' | 'map' | 'forecast' | 'admin';
+  setActiveTab: (tab: 'home' | 'map' | 'forecast' | 'admin') => void;
 }
 
 export default function Navbar({ activeTab, setActiveTab }: NavbarProps) {
@@ -29,6 +29,12 @@ export default function Navbar({ activeTab, setActiveTab }: NavbarProps) {
             onClick={() => setActiveTab('forecast')}
           >
             Forecast
+          </button>
+          <button
+            className={`hover:text-teal-700 ${activeTab === 'admin' ? 'text-teal-700' : ''}`}
+            onClick={() => setActiveTab('admin')}
+          >
+            Admin
           </button>
         </div>
       </div>

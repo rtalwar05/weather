@@ -6,10 +6,11 @@ import SearchComponent from './searchComponent';
 import GoogleMapComponent from './map/googleMapComponent';
 import { LoadScript } from '@react-google-maps/api';
 import CurrentWeather from './home/currWeather';
+import SearchHistory from './admin/searchHistory';
 
 export default function Home() {
   const [city, setCity] = useState('Hong Kong');
-  const [activeTab, setActiveTab] = useState<'home' | 'map' | 'forecast'>('home');
+  const [activeTab, setActiveTab] = useState<'home' | 'map' | 'forecast' | 'admin'>('home');
   const [mapCenter, setMapCenter] = useState<{ lat: number; lng: number }>({ lat: 22.3964, lng: 114.1095 });
   const [zoom, setZoom] = useState(12);
 
@@ -44,6 +45,7 @@ export default function Home() {
           )}
           {activeTab === 'forecast' && <Forecast city={city} />}
           {activeTab === 'map' && <GoogleMapComponent center={mapCenter} zoom={zoom} width="100%" height="550px" />}
+          {activeTab === 'admin' && <SearchHistory/>}
         </div>
       </div>
     </LoadScript>
