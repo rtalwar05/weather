@@ -14,13 +14,16 @@ export default function SearchHistory({ sessionID }: { sessionID: string }) {
   }
 
   return (
-    <div className="future-weather-custom flex flex-col items-center justify-center pt-22">
+    <div
+      className="future-weather-custom flex flex-col items-center 
+      justify-center mt-7 h-[calc(100vh-100px)] max-h-[80vh] overflow-y-auto"
+    >
       <h2 className="text-2xl font-bold mb-4">Search History</h2>
       <button className="bg-teal-700 text-white px-4 py-2 rounded mb-4 hover:bg-teal-600" onClick={fetchHistory}>
         Load Search History
       </button>
       {history.length > 0 ? (
-        <ul className="w-full">
+        <ul className="w-full overflow-y-auto max-h-full">
           {history.map((item, index) => (
             <li key={index} className="border-b py-2">
               <div className="flex justify-between">
@@ -33,7 +36,7 @@ export default function SearchHistory({ sessionID }: { sessionID: string }) {
             </li>
           ))}
         </ul>
-      ) : History.length === 0 ? (
+      ) : history.length === 0 ? (
         <p className="text-gray-500">No search history available.</p>
       ) : null}
     </div>

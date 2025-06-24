@@ -24,8 +24,7 @@ export async function GET(req: NextRequest) {
    SELECT time, session, name, region, country, lat, lon
    FROM ranked_searches
    WHERE row_num = 1
-   ORDER BY time DESC
-   LIMIT 5`;
+   ORDER BY time DESC`;
 
   return NextResponse.json(result || []);
 }

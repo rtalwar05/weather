@@ -36,7 +36,7 @@ export default function Home() {
             />
           )}
         </div>
-        <div className="m-4 mx-10">
+        <div className="m-4 mx-10 ">
           {activeTab === 'home' && (
             <div className="flex flex-col md:flex-row justify-center items-stretch w-full pt-10">
               <div className="w-full md:w-1/4 flex items-center justify-center mb-6 md:mb-0">
