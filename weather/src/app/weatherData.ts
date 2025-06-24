@@ -102,3 +102,13 @@ export interface Hour {
   temp_f: number;
   condition: WeatherCondition;
 }
+
+export interface HistoryItem {
+  time: string;
+  session: string;
+  name: string;
+  region: string;
+  country: string;
+  lat: number;
+  lon: number;
+}

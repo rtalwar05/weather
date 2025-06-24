@@ -1,14 +1,16 @@
 'use client';
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { citySuggestion } from './weatherData';
 import { debounce } from 'lodash';
 
 export default function SearchComponent({
   city,
   setCity,
+  sessionID,
 }: {
   city: string;
   setCity: (city: string, lat?: number, lon?: number) => void;
+  sessionID: string;
 }) {
   const [input, setInput] = useState(city);
 
@@ -17,8 +19,6 @@ export default function SearchComponent({
 
   const [history, setHistory] = useState<citySuggestion[]>([]);
   const [showHistory, setShowHistory] = useState(false);
-
-  const sessionID = useRef(Math.random().toString(36).substring(2, 15));
 
   useEffect(() => {
     const controller = new AbortController();
@@ -44,12 +44,12 @@ export default function SearchComponent({
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ ...suggestion, sessionID: sessionID.current }),
+      body: JSON.stringify({ ...suggestion, sessionID: sessionID }),
     });
   }
 
   async function fetchHistory() {
-    const res = await fetch(`/api/neon?sessionID=${encodeURIComponent(sessionID.current)}`, {
+    const res = await fetch(`/api/neon?sessionID=${encodeURIComponent(sessionID)}`, {
       method: 'GET',
       headers: { 'Content-Type': 'application/json' },
     });
