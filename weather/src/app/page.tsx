@@ -45,7 +45,7 @@ export default function Home() {
           )}
           {activeTab === 'forecast' && <Forecast city={city} />}
           {activeTab === 'map' && <GoogleMapComponent center={mapCenter} zoom={zoom} width="100%" height="550px" />}
-          {activeTab === 'admin' && <SearchHistory/>}
+          {activeTab === 'admin' && <SearchHistory />}
         </div>
       </div>
     </LoadScript>
