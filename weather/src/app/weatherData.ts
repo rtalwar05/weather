@@ -103,7 +103,7 @@ export interface Hour {
   condition: WeatherCondition;
 }
 
-export interface HistoryItem {
+export interface historyItem {
   time: string;
   session: string;
   name: string;

@@ -21,7 +21,7 @@ export async function GET(req: NextRequest) {
    (SELECT *, ROW_NUMBER() OVER (PARTITION BY name ORDER BY TIME DESC) AS row_num
    FROM search_history
    WHERE session = ${sessionID}) 
-   SELECT name, region, country, lat, lon
+   SELECT time, session, name, region, country, lat, lon
    FROM ranked_searches
    WHERE row_num = 1
    ORDER BY time DESC
