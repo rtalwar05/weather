@@ -1,12 +1,12 @@
 'use client';
-import Navbar from './navBar';
+import Navbar from './components/navBar';
 import React, { useState, useRef } from 'react';
-import Forecast from './weather/forecast';
-import SearchComponent from './searchComponent';
-import GoogleMapComponent from './map/googleMapComponent';
+import Forecast from './components/weather/forecast';
+import SearchComponent from './components/searchComponent';
+import GoogleMapComponent from './components/map/googleMapComponent';
 import { LoadScript } from '@react-google-maps/api';
-import CurrentWeather from './home/currWeather';
-import SearchHistory from './admin/searchHistory';
+import CurrentWeather from './components/home/currWeather';
+import SearchHistory from './components/admin/searchHistory';
 
 export default function Home() {
   const [city, setCity] = useState('Hong Kong');
@@ -36,7 +36,7 @@ export default function Home() {
             />
           )}
         </div>
-        <div className="m-4 mx-10 ">
+        <div className="m-4 mx-10">
           {activeTab === 'home' && (
             <div className="flex flex-col md:flex-row justify-center items-stretch w-full pt-10">
               <div className="w-full md:w-1/4 flex items-center justify-center mb-6 md:mb-0">
