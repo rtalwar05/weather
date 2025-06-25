@@ -1,30 +1,38 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { neon } from '@neondatabase/serverless';
+import { createSearchHistoryTable, insertSearchHistory, getLatestSearches } from '@/dal/searchHistory';
 
 export async function POST(req: NextRequest) {
-  const sql = neon(process.env.DATABASE_URL || '');
-  const { name, region, country, lat, lon, sessionID } = await req.json();
+  try {
+    const { name, region, country, lat, lon, sessionID } = await req.json();
 
-  await sql`CREATE TABLE IF NOT EXISTS search_history 
-  (time TIMESTAMP, session TEXT, name TEXT, country TEXT, region TEXT, lat FLOAT, lon FLOAT)`;
-  await sql`INSERT INTO search_history (time, session, name, region, country, lat, lon)
-   VALUES (current_timestamp,${sessionID},${name}, ${region}, ${country}, ${lat}, ${lon})`;
+    await createSearchHistoryTable();
 
-  return NextResponse.json({ success: true });
+    await insertSearchHistory(sessionID, name, region, country, lat, lon);
+
+    return NextResponse.json({ success: true });
+  } catch (error) {
+    return NextResponse.json(
+      { success: false, message: error instanceof Error ? error.message : 'An error occurred' },
+      { status: 500 },
+    );
+  }
 }
 
 export async function GET(req: NextRequest) {
-  const sql = neon(process.env.DATABASE_URL || '');
-  const sessionID = req.nextUrl.searchParams.get('sessionID');
+  try {
+    const sessionID = req.nextUrl.searchParams.get('sessionID');
 
-  const result = await sql`WITH ranked_searches AS
-   (SELECT *, ROW_NUMBER() OVER (PARTITION BY name ORDER BY TIME DESC) AS row_num
-   FROM search_history
-   WHERE session = ${sessionID}) 
-   SELECT time, session, name, region, country, lat, lon
-   FROM ranked_searches
-   WHERE row_num = 1
-   ORDER BY time DESC`;
+    if (!sessionID) {
+      return NextResponse.json({ error: 'sessionID is required' }, { status: 400 });
+    }
 
-  return NextResponse.json(result || []);
+    const result = await getLatestSearches(sessionID);
+
+    return NextResponse.json(result);
+  } catch (error) {
+    return NextResponse.json(
+      { success: false, message: error instanceof Error ? error.message : 'An error occurred' },
+      { status: 500 },
+    );
+  }
 }
