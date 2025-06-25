@@ -1,6 +1,6 @@
 'use client';
 import React, { useState, useEffect } from 'react';
-import { citySuggestion } from './weatherData';
+import { citySuggestion } from '../weatherData';
 import { debounce } from 'lodash';
 
 export default function SearchComponent({
@@ -19,6 +19,8 @@ export default function SearchComponent({
 
   const [history, setHistory] = useState<citySuggestion[]>([]);
   const [showHistory, setShowHistory] = useState(false);
+
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -39,22 +41,31 @@ export default function SearchComponent({
   }, [input]);
 
   async function addSuggestionToHistory(suggestion: citySuggestion) {
-    await fetch('/api/neon', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ ...suggestion, sessionID: sessionID }),
-    });
+    try {
+      await fetch('/api/neon', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ ...suggestion, sessionID: sessionID }),
+      });
+    } catch (error) {
+      setError(error instanceof Error ? error.message : 'An error occurred');
+    }
   }
 
   async function fetchHistory() {
-    const res = await fetch(`/api/neon?sessionID=${encodeURIComponent(sessionID)}`, {
-      method: 'GET',
-      headers: { 'Content-Type': 'application/json' },
-    });
-    const data = await res.json();
-    setHistory(data || []);
+    try {
+      const res = await fetch(`/api/neon?sessionID=${encodeURIComponent(sessionID)}`, {
+        method: 'GET',
+        headers: { 'Content-Type': 'application/json' },
+      });
+      const data = await res.json();
+      setHistory(data || []);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : '');
+      setHistory([]);
+    }
   }
 
   function handleClick(suggestion?: citySuggestion) {
@@ -68,6 +79,10 @@ export default function SearchComponent({
       setCity(input);
     }
     setShowSuggestions(false);
+  }
+
+  if (error) {
+    return <div className="flex flex-col items-center justify-center mt-10">{error}</div>;
   }
 
   return (

@@ -3,14 +3,24 @@ import { historyItem } from '../../weatherData';
 
 export default function SearchHistory({ sessionID }: { sessionID: string }) {
   const [history, setHistory] = React.useState<historyItem[]>([]);
+  const [error, setError] = React.useState<string | null>(null);
 
   async function fetchHistory() {
-    const res = await fetch(`/api/neon?sessionID=${encodeURIComponent(sessionID)}`, {
-      method: 'GET',
-      headers: { 'Content-Type': 'application/json' },
-    });
-    const data = await res.json();
-    setHistory(data || []);
+    try {
+      const res = await fetch(`/api/neon?sessionID=${encodeURIComponent(sessionID)}`, {
+        method: 'GET',
+        headers: { 'Content-Type': 'application/json' },
+      });
+      const data = await res.json();
+      setHistory(data || []);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : '');
+      setHistory([]);
+    }
+  }
+
+  if (error) {
+    return <div className="flex flex-col items-center justify-center mt-10 text-red-500">{error}</div>;
   }
 
   return (

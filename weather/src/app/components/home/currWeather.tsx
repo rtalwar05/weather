@@ -1,6 +1,6 @@
 'use client';
 import React, { useEffect, useState } from 'react';
-import { WeatherData } from '../weatherData';
+import { WeatherData } from '../../weatherData';
 import Image from 'next/image';
 
 export default function CurrentWeather({ city }: { city: string }) {
