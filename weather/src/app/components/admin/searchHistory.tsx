@@ -1,5 +1,6 @@
 import React from 'react';
 import { historyItem } from '../../weatherData';
+import { getSessionHistory } from '../../utils/neonApiCalls';
 
 export default function SearchHistory({ sessionID }: { sessionID: string }) {
   const [history, setHistory] = React.useState<historyItem[]>([]);
@@ -7,11 +8,7 @@ export default function SearchHistory({ sessionID }: { sessionID: string }) {
 
   async function fetchHistory() {
     try {
-      const res = await fetch(`/api/neon?sessionID=${encodeURIComponent(sessionID)}`, {
-        method: 'GET',
-        headers: { 'Content-Type': 'application/json' },
-      });
-      const data = await res.json();
+      const data = await getSessionHistory(sessionID);
       setHistory(data || []);
     } catch (err) {
       setError(err instanceof Error ? err.message : '');

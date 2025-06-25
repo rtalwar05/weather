@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { citySuggestion } from '../weatherData';
 import { debounce } from 'lodash';
+import { getSessionHistory } from '../utils/neonApiCalls';
 
 export default function SearchComponent({
   city,
@@ -53,14 +54,9 @@ export default function SearchComponent({
       setError(error instanceof Error ? error.message : 'An error occurred');
     }
   }
-
   async function fetchHistory() {
     try {
-      const res = await fetch(`/api/neon?sessionID=${encodeURIComponent(sessionID)}`, {
-        method: 'GET',
-        headers: { 'Content-Type': 'application/json' },
-      });
-      const data = await res.json();
+      const data = await getSessionHistory(sessionID);
       setHistory(data || []);
     } catch (err) {
       setError(err instanceof Error ? err.message : '');
