@@ -46,9 +46,9 @@ export default function SearchHistory({ sessionID }: { sessionID: string }) {
               </li>
             ))}
           </ul>
-        ) : history.length === 0 ? (
+        ) : (
           <p className="text-gray-500">No search history available.</p>
-        ) : null}
+        )}
       </div>
     </div>
   );
