@@ -1,7 +1,7 @@
 import React from 'react';
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { WeatherData, WeatherForecastDay } from '../weatherData';
+import { WeatherData, WeatherForecastDay } from '../../weatherData';
 
 export default function TodayForecast({ city }: { city: string }) {
   const [forecast, setForecast] = useState<WeatherForecastDay[]>();
@@ -79,7 +79,7 @@ export default function TodayForecast({ city }: { city: string }) {
               <span className="text-sm">
                 Min: {forecast[0].day.mintemp_c}°C | Max: {forecast[0].day.maxtemp_c}°C
               </span>
-              <p className="text-md">Feels Like: {currWeather?.current.feelslike_c}</p>
+              <p className="text-md">Feels Like: {currWeather?.current.feelslike_c} °C</p>
               <p className="text-md">Humidity: {forecast[0].day.avghumidity}%</p>
               <p className="text-md">Wind: {forecast[0].day.maxwind_kph} kph</p>
               <p className="text-md">Precipitation: {forecast[0].day.totalprecip_mm} mm</p>

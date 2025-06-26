@@ -1,6 +1,6 @@
 'use client';
 import React, { useEffect, useState } from 'react';
-import { WeatherData } from '../weatherData';
+import { WeatherData } from '../../weatherData';
 import Image from 'next/image';
 
 export default function CurrentWeather({ city }: { city: string }) {
@@ -37,8 +37,8 @@ export default function CurrentWeather({ city }: { city: string }) {
     <div className="curr-weather-custom container flex flex-col p-3 rounded-lg items-center justify-center shadow-md">
       <p className="text-lg">Current Weather</p>
       {weatherData && (
-        <div className="flex flex-col items-center ">
-          <p className="text-md ">{weatherData.location.name} </p>
+        <div className="flex flex-col items-center">
+          <p className="text-md">{weatherData.location.name} </p>
           <p className="text-sm">
             {weatherData.location.region}, {weatherData.location.country}
           </p>

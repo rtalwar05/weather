@@ -2,7 +2,7 @@ import React from 'react';
 import TodayForecast from './todayForecast';
 import FutureForecast from './futureForecast';
 import { useEffect, useState } from 'react';
-import { WeatherForecastDay } from '../weatherData';
+import { WeatherForecastDay } from '../../weatherData';
 
 export default function Forecast({ city }: { city: string }) {
   const [forecast, setForecast] = useState<WeatherForecastDay[]>();
