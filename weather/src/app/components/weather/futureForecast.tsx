@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { WeatherForecastDay } from '../weatherData';
+import { WeatherForecastDay } from '../../weatherData';
 export default function FutureForecast({ day }: { day: WeatherForecastDay }) {
   return (
     <div className="flex flex-col w-full h-full flex-1">
